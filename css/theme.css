@@ -1,0 +1,114 @@
+/* Tokens semanticos da colecao "LedgerLens" (Figma). Modo Light = :root, modo Dark = .dark.
+   Gerado a partir do export de variaveis; nao editar a mao. */
+:root {
+  --surface-canvas: #fafbf8;
+  --surface-panel: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: rgba(34 34 32 / 0.1);
+  --surface-hover: rgba(237 238 230 / 0.1);
+  --surface-selected: rgba(237 238 230 / 0.2);
+  --surface-overlay: rgba(237 238 230 / 0.6);
+
+  --text-primary: #0a0a09;
+  --text-secondary: #2d2e2c;
+  --text-tertiary: rgba(34 34 32 / 0.7);
+  --text-disabled: rgba(34 34 32 / 0.5);
+
+  --icon-primary: #0a0a09;
+  --icon-secondary: #2d2e2c;
+
+  --border-subtle: rgba(34 34 32 / 0.05);
+  --border-default: rgba(34 34 32 / 0.1);
+  --border-focus: #0a0a09;
+  --border-selected: #0a0a09;
+
+  --status-critical: #cc1219;
+  --status-warning: #a16b00;
+  --status-success: #00a621;
+  --status-info: #007fa6;
+  --status-neutral: #9112cc;
+
+  --action-primary-bg: #0a0a09;
+  --action-primary-bg-hover: rgba(237 238 230 / 0.1);
+  --action-primary-bg-pressed: rgba(237 238 230 / 0.2);
+  --action-primary-text: #ffffff;
+  --action-brand-bg: #c3ff42;
+  --action-brand-bg-hover: rgba(34 34 32 / 0.1);
+  --action-brand-bg-pressed: rgba(34 34 32 / 0.2);
+  --action-brand-text: #0a0a09;
+}
+
+.dark {
+  --surface-canvas: #0a0a09;
+  --surface-panel: #161614;
+  --surface-raised: #222220;
+  --surface-sunken: rgba(237 238 230 / 0.1);
+  --surface-hover: rgba(237 238 230 / 0.05);
+  --surface-selected: rgba(237 238 230 / 0.1);
+  --surface-overlay: rgba(34 34 32 / 0.7);
+
+  --text-primary: #ffffff;
+  --text-secondary: #dadece;
+  --text-tertiary: rgba(237 238 230 / 0.7);
+  --text-disabled: rgba(237 238 230 / 0.5);
+
+  --icon-primary: #ffffff;
+  --icon-secondary: #dadece;
+
+  --border-subtle: rgba(237 238 230 / 0.05);
+  --border-default: rgba(237 238 230 / 0.1);
+  --border-focus: #ffffff;
+  --border-selected: #ffffff;
+
+  --status-critical: #ff242b;
+  --status-warning: #ffb624;
+  --status-success: #2eff58;
+  --status-info: #4fd6ff;
+  --status-neutral: #c74fff;
+
+  --action-primary-bg: #ffffff;
+  --action-primary-bg-hover: rgba(34 34 32 / 0.1);
+  --action-primary-bg-pressed: rgba(34 34 32 / 0.2);
+  --action-primary-text: #0a0a09;
+  --action-brand-bg: #c3ff42;
+  --action-brand-bg-hover: rgba(34 34 32 / 0.1);
+  --action-brand-bg-pressed: rgba(34 34 32 / 0.2);
+  --action-brand-text: #0a0a09;
+}
+
+/* No Figma, os bg-hover/bg-pressed das acoes sao overlays, nao fundos solidos:
+   por isso vao sobrepostos ao bg em vez de substitui-lo. */
+.action-primary,
+.action-brand { color: var(--action-text); background-color: var(--action-bg); }
+.action-primary:hover,
+.action-brand:hover { background-image: linear-gradient(var(--action-bg-hover), var(--action-bg-hover)); }
+.action-primary:active,
+.action-brand:active { background-image: linear-gradient(var(--action-bg-pressed), var(--action-bg-pressed)); }
+.action-primary {
+  --action-bg: var(--action-primary-bg);
+  --action-bg-hover: var(--action-primary-bg-hover);
+  --action-bg-pressed: var(--action-primary-bg-pressed);
+  --action-text: var(--action-primary-text);
+}
+.action-brand {
+  --action-bg: var(--action-brand-bg);
+  --action-bg-hover: var(--action-brand-bg-hover);
+  --action-bg-pressed: var(--action-brand-bg-pressed);
+  --action-text: var(--action-brand-text);
+}
+
+/* Textura "pixel": cada trecho da barra desenha a propria grade de quadrados num
+   canvas (js/main.js), porque so assim da para repintar algumas celulas por vez.
+   A cor vem de color: var(--pixel-color), que o script le ja resolvida. */
+.pixel-bar {
+  position: relative;
+  color: var(--pixel-color);
+  background-color: color-mix(in srgb, var(--pixel-color) 22%, transparent);
+}
+.pixel-bar > canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+}

@@ -1,0 +1,56 @@
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: { sans: ['Stack Sans Text', 'sans-serif'] },
+      backgroundColor: {
+        'surface-canvas': 'var(--surface-canvas)',
+        'surface-panel': 'var(--surface-panel)',
+        'surface-raised': 'var(--surface-raised)',
+        'surface-sunken': 'var(--surface-sunken)',
+        'surface-hover': 'var(--surface-hover)',
+        'surface-selected': 'var(--surface-selected)',
+        'surface-overlay': 'var(--surface-overlay)',
+        'status-critical': 'var(--status-critical)',
+        'status-warning': 'var(--status-warning)',
+        'status-success': 'var(--status-success)',
+        'status-info': 'var(--status-info)',
+        'status-neutral': 'var(--status-neutral)',
+        // os estados hover/pressed das acoes sao overlays: use .action-primary / .action-brand
+        'action-primary': 'var(--action-primary-bg)',
+        'action-brand': 'var(--action-brand-bg)',
+        // barras do grafico: mesmo matiz neutro em dois tons (mes anterior / mes atual)
+        'bar-previous': 'var(--text-disabled)',
+        'bar-current': 'var(--text-secondary)',
+      },
+      textColor: {
+        primary: 'var(--text-primary)',
+        secondary: 'var(--text-secondary)',
+        tertiary: 'var(--text-tertiary)',
+        disabled: 'var(--text-disabled)',
+        'icon-primary': 'var(--icon-primary)',
+        'icon-secondary': 'var(--icon-secondary)',
+        'status-critical': 'var(--status-critical)',
+        'status-warning': 'var(--status-warning)',
+        'status-success': 'var(--status-success)',
+        'status-info': 'var(--status-info)',
+        'status-neutral': 'var(--status-neutral)',
+        'action-primary': 'var(--action-primary-text)',
+        'action-brand': 'var(--action-brand-text)',
+      },
+      borderColor: {
+        subtle: 'var(--border-subtle)',
+        default: 'var(--border-default)',
+        focus: 'var(--border-focus)',
+        selected: 'var(--border-selected)',
+        'status-critical': 'var(--status-critical)',
+        'status-warning': 'var(--status-warning)',
+        'status-success': 'var(--status-success)',
+        'status-info': 'var(--status-info)',
+        'status-neutral': 'var(--status-neutral)',
+      },
+      ringColor: { focus: 'var(--border-focus)' },
+    },
+  },
+};
+if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark');
