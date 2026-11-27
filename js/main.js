@@ -27,10 +27,6 @@ if (themeBtn && themeMenu) {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setMenu(false); themeBtn.focus(); } });
 }
 
-// com o loader da lente, o hero so entra quando ele termina (js/lens-loader.js)
-window.addEventListener(document.getElementById('lensLoader') ? 'lens-loader:done' : 'load', () => {
-  document.getElementById('heroContent')?.classList.remove('opacity-0', 'translate-y-4');
-});
 
 // As 4 categorias menores so ficam recolhidas no mobile; no desktop a tabela mostra tudo.
 const small = document.getElementById('smallChanges');
@@ -282,15 +278,47 @@ document.querySelectorAll('[data-follow]').forEach((row) => {
 const hero = document.getElementById('hero');
 const heroContent = document.getElementById('heroContent');
 if (hero && heroContent) {
+  // durante o tour automatico o hover fica parado; o tour nao e interrompido
+  const touring = () => hero.classList.contains('is-touring');
   hero.addEventListener('pointermove', (e) => {
+    if (touring()) return;
     const r = hero.getBoundingClientRect();
     hero.style.setProperty('--mx', `${e.clientX - r.left}px`);
     hero.style.setProperty('--my', `${e.clientY - r.top}px`);
   });
   hero.querySelectorAll('[data-hero-focus]').forEach((el) => {
-    el.addEventListener('pointerenter', () => hero.classList.add('is-focused'));
-    el.addEventListener('pointerleave', () => hero.classList.remove('is-focused'));
+    el.addEventListener('pointerenter', () => { if (!touring()) hero.classList.add('is-focused'); });
+    el.addEventListener('pointerleave', () => { if (!touring()) hero.classList.remove('is-focused'); });
   });
+
+  // Depois do loader: a navbar entra e o foco passa sozinho pelo texto e pelos cards (de cima para baixo),
+  // revelando cada um quando chega nele (theme.css oculta [data-hero-enter] ate ganhar .is-shown).
+  const enter = hero.querySelectorAll('[data-hero-enter]');
+  const tour = () => {
+    hero.querySelector('header[data-hero-enter]')?.classList.add('is-shown');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { enter.forEach((el) => el.classList.add('is-shown')); return; }
+    const cards = [...hero.querySelectorAll('[data-hero-focus]')]
+      .filter((el) => el !== heroContent && el.getClientRects().length)
+      .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+    const steps = [[heroContent, 1100], ...cards.map((el) => [el, 650])];
+    const focusOn = (el) => {
+      const h = hero.getBoundingClientRect(), r = el.getBoundingClientRect();
+      hero.style.setProperty('--mx', `${r.left + r.width / 2 - h.left}px`);
+      hero.style.setProperty('--my', `${r.top + r.height / 2 - h.top}px`);
+      hero.classList.add('is-focused');
+      el.classList.add('is-shown');
+    };
+    hero.classList.add('is-touring');
+    let at = 350; // a navbar entra primeiro
+    for (const [el, ms] of steps) { setTimeout(() => focusOn(el), at); at += ms; }
+    setTimeout(() => {
+      hero.classList.remove('is-touring');
+      enter.forEach((el) => el.classList.add('is-shown')); // cards que estavam ocultos no mobile aparecem se a tela crescer
+      // no fim o hover assume: o foco fica so se o ponteiro ja estiver sobre um alvo
+      if (!hero.querySelector('[data-hero-focus]:hover')) hero.classList.remove('is-focused');
+    }, at);
+  };
+  addEventListener(document.getElementById('lensLoader') ? 'lens-loader:done' : 'load', tour, { once: true });
 }
 
 // Cursor circular so na pagina com <body data-custom-cursor> (index), so com mouse; vive no top layer para ficar acima de dialogs.

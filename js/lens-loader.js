@@ -1,5 +1,7 @@
 // Loader da landing: lente em outline (faces na cor --surface-panel, linhas em Dark/400).
 // O diafragma alterna media/aberta 2x, abre por completo e a pagina aparece pelo furo da iris.
+// Script classico (nao module): o Chrome bloqueia <script type="module"> local em file://; o import() dinamico do CDN funciona.
+(() => {
 const el = document.getElementById('lensLoader');
 const done = () => {
   el?.remove();
@@ -8,9 +10,7 @@ const done = () => {
 };
 
 if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) done();
-else {
-  try { await run(); } catch (err) { console.error(err); done(); }
-}
+else run().catch((err) => { console.error(err); done(); });
 
 async function run() {
   const THREE = await import('three');
@@ -21,7 +21,9 @@ async function run() {
   document.documentElement.classList.add('overflow-hidden');
   const css = getComputedStyle(document.documentElement);
   const panel = new THREE.Color(css.getPropertyValue('--surface-panel').trim());
-  const ink = new THREE.Color(`rgb(${css.getPropertyValue('--color-dark-400').trim().split(/\s+/).join(',')})`);
+  // linhas Dark/400 no light; no dark o Dark/400 some sobre o painel, entao usa Light/400
+  const inkVar = document.documentElement.classList.contains('dark') ? '--color-light-400' : '--color-dark-400';
+  const ink = new THREE.Color(`rgb(${css.getPropertyValue(inkVar).trim().split(/\s+/).join(',')})`);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -197,3 +199,4 @@ async function run() {
     }
   });
 }
+})();
