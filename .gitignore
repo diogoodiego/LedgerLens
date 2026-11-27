@@ -5,3 +5,6 @@ desktop.ini
 
 # brag: quadros e dependencias intermediarias
 brag-output/work/
+
+# dependencias do build do CSS (npm run build:css)
+node_modules/

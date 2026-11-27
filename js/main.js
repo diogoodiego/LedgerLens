@@ -1,12 +1,20 @@
 const menuBtn = document.getElementById('menuBtn');
-menuBtn?.addEventListener('click', () => {
-  const m = document.getElementById('mobileMenu');
-  m.classList.toggle('hidden');
-  m.classList.toggle('flex');
-  menuBtn.setAttribute('aria-expanded', String(!m.classList.contains('hidden')));
-});
+const mobileMenu = document.getElementById('mobileMenu');
+if (menuBtn && mobileMenu) {
+  const setMobileMenu = (open) => {
+    mobileMenu.classList.toggle('hidden', !open);
+    mobileMenu.classList.toggle('flex', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+  };
+  menuBtn.addEventListener('click', () => setMobileMenu(mobileMenu.classList.contains('hidden')));
+  // escolher um link fecha o menu; Esc fecha e devolve o foco ao botao
+  mobileMenu.addEventListener('click', (e) => { if (e.target.closest('a')) setMobileMenu(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) { setMobileMenu(false); menuBtn.focus(); }
+  });
+}
 
-// Seletor de tema: light (padrao), dark e ledgerlens (classe no <html>; light + gradiente de fundo, ver theme.css).
+// Seletor de tema: light (padrao) e dark (classe no <html>).
 const themeBtn = document.getElementById('themeBtn');
 const themeMenu = document.getElementById('themeMenu');
 if (themeBtn && themeMenu) {
@@ -18,7 +26,7 @@ if (themeBtn && themeMenu) {
   themeMenu.addEventListener('click', (e) => {
     const item = e.target.closest('[data-theme]');
     if (!item) return;
-    document.documentElement.classList.remove('dark', 'ledgerlens');
+    document.documentElement.classList.remove('dark');
     if (item.dataset.theme !== 'light') document.documentElement.classList.add(item.dataset.theme);
     themeMenu.querySelectorAll('[data-theme]').forEach((b) => b.setAttribute('aria-checked', String(b === item)));
     setMenu(false);
@@ -116,13 +124,6 @@ if (advisorDialog) {
     note.closest('button').focus();
   });
   document.getElementById('advisorUseSuggestion').addEventListener('click', useSuggestion);
-  // Tab so escreve a sugestao com o campo vazio; com texto, volta a navegar normalmente
-  field.addEventListener('keydown', (e) => {
-    if (e.key === 'Tab' && !e.shiftKey && !field.value) {
-      e.preventDefault();
-      useSuggestion();
-    }
-  });
   // a sugestao sobrescreveria o que ja foi escrito, entao some assim que ha texto
   field.addEventListener('input', () => {
     if (field.value.trim()) showError(false);
@@ -221,7 +222,7 @@ if (drawer) {
 
   const openDrawer = (focus) => {
     drawer.querySelectorAll('.is-target').forEach((el) => el.classList.remove('is-target'));
-    if (!drawer.open) drawer.showModal();
+    if (!drawer.open) { drawer.showModal(); playData(drawer); }
     const target = focus && document.getElementById(focus);
     if (!target) return;
     for (let d = target.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
@@ -274,6 +275,63 @@ document.querySelectorAll('[data-follow]').forEach((row) => {
   row.addEventListener('focus', () => { const r = row.getBoundingClientRect(); place(r.left, r.bottom + 4); });
 });
 
+// Graficos e numeros: quando um bloco aparece, as barras crescem de 0 ate a largura do HTML
+// e os valores em $ ou % (dentro de .tabular-nums) contam a partir de 0.
+// (function declarada para o drawer do portal poder chamar antes deste trecho rodar)
+function playData(root) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ease = (x) => 1 - Math.pow(1 - x, 3);
+  root.querySelectorAll('[style*="width"]').forEach((bar) => {
+    const w = bar.style.width;
+    bar.style.transition = 'none';
+    bar.style.width = '0';
+    bar.getBoundingClientRect(); // fixa o 0 antes de transicionar
+    bar.style.transition = 'width 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s';
+    bar.style.width = w;
+  });
+  const nodes = [];
+  root.querySelectorAll('.tabular-nums').forEach((el) => {
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) if (/[$%]/.test(walk.currentNode.data) && !nodes.includes(walk.currentNode)) nodes.push(walk.currentNode);
+  });
+  nodes.forEach((node) => {
+    const text = node.data;
+    // so numeros com $ ou % (deixa anos como "2026" quietos)
+    const fmt = (p) => text.replace(/([+-]?\$?)(\d[\d,]*(?:\.\d+)?)(%?)/g, (m, pre, num, pct) => {
+      if (!pre.includes('$') && !pct) return m;
+      const dec = (num.split('.')[1] || '').length;
+      const v = parseFloat(num.replace(/,/g, '')) * p;
+      return pre + v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + pct;
+    });
+    const t0 = performance.now() + 150;
+    const tick = (now) => {
+      const p = Math.min(1, Math.max(0, (now - t0) / 1100));
+      node.data = p < 1 ? fmt(ease(p)) : text;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    node.data = fmt(0);
+    requestAnimationFrame(tick);
+  });
+}
+
+// Surgimento ao rolar no resto da landing; irmaos entram em cascata. Sem JS nada recebe [data-reveal] e tudo fica visivel.
+{
+  const blocks = document.querySelectorAll('#value > .grid > div:first-child, #value > .grid > .grid > div, #how > h2, #how > video, #how li, #features > h2, #features .grid > div, #features + section > div, footer > div, main > div:first-child, main > .grid > div, main aside > p, main aside li');
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    e.target.classList.add('is-shown');
+    playData(e.target);
+  }), { threshold: 0.1 }); // sem margem inferior: o rodape no fim da pagina nunca passaria dela
+  blocks.forEach((el) => {
+    const i = [...el.parentElement.children].filter((c) => c.hasAttribute('data-reveal')).length;
+    el.setAttribute('data-reveal', '');
+    el.style.setProperty('--d', `${i * 90}ms`);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) el.classList.add('is-shown');
+    else io.observe(el);
+  });
+}
+
 // Sem o mouse no texto o furo da mascara cobre a tela toda (nada desfocado); sobre o texto ele encolhe e segue o ponteiro.
 const hero = document.getElementById('hero');
 const heroContent = document.getElementById('heroContent');
@@ -307,6 +365,7 @@ if (hero && heroContent) {
       hero.style.setProperty('--my', `${r.top + r.height / 2 - h.top}px`);
       hero.classList.add('is-focused');
       el.classList.add('is-shown');
+      playData(el);
     };
     hero.classList.add('is-touring');
     let at = 350; // a navbar entra primeiro
@@ -319,23 +378,4 @@ if (hero && heroContent) {
     }, at);
   };
   addEventListener(document.getElementById('lensLoader') ? 'lens-loader:done' : 'load', tour, { once: true });
-}
-
-// Cursor circular so na pagina com <body data-custom-cursor> (index), so com mouse; vive no top layer para ficar acima de dialogs.
-if (document.body.hasAttribute('data-custom-cursor') && matchMedia('(hover: hover) and (pointer: fine)').matches && HTMLElement.prototype.showPopover) {
-  const cur = document.createElement('div');
-  cur.className = 'site-cursor';
-  cur.setAttribute('popover', 'manual');
-  cur.setAttribute('aria-hidden', 'true');
-  document.body.append(cur);
-  cur.showPopover();
-  document.addEventListener('pointermove', (e) => {
-    cur.style.transform = `translate(${e.clientX - 14}px, ${e.clientY - 14}px)`;
-    cur.classList.add('is-on');
-    cur.classList.toggle('on-light', !e.target.closest('#hero'));
-  });
-  document.documentElement.addEventListener('pointerleave', () => cur.classList.remove('is-on'));
-  // um dialog aberto depois do cursor ficaria por cima dele: reabrir o popover o devolve ao topo
-  new MutationObserver(() => { cur.hidePopover(); cur.showPopover(); })
-    .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
 }

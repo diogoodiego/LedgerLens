@@ -173,7 +173,7 @@ async function run() {
 
   const t0 = performance.now();
   renderer.setAnimationLoop(() => {
-    const t = (performance.now() - t0) / 1000;
+    const t = ((performance.now() - t0) / 1000) * 2; // linha do tempo em 2x: dura metade (~1,95s)
     const k = ease(Math.min(1, t / REVEAL_AT));
     camera.position.lerpVectors(from, to, k).multiplyScalar(fit);
     look.lerpVectors(lookFrom, lookTo, k);
