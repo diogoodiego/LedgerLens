@@ -222,7 +222,8 @@ if (drawer) {
 
   const openDrawer = (focus) => {
     drawer.querySelectorAll('.is-target').forEach((el) => el.classList.remove('is-target'));
-    if (!drawer.open) { drawer.showModal(); playData(drawer); }
+    // sem animacao de dados aqui: o drawer e para ler e conferir os numeros, nao pode atrasa-los
+    if (!drawer.open) drawer.showModal();
     const target = focus && document.getElementById(focus);
     if (!target) return;
     for (let d = target.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
@@ -276,8 +277,7 @@ document.querySelectorAll('[data-follow]').forEach((row) => {
 });
 
 // Graficos e numeros: quando um bloco aparece, as barras crescem de 0 ate a largura do HTML
-// e os valores em $ ou % (dentro de .tabular-nums) contam a partir de 0.
-// (function declarada para o drawer do portal poder chamar antes deste trecho rodar)
+// e os valores em $ ou % (dentro de .tabular-nums) contam a partir de 0. Nunca no drawer de evidencias.
 function playData(root) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const ease = (x) => 1 - Math.pow(1 - x, 3);
