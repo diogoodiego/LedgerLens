@@ -27,7 +27,8 @@ if (themeBtn && themeMenu) {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setMenu(false); themeBtn.focus(); } });
 }
 
-window.addEventListener('load', () => {
+// com o loader da lente, o hero so entra quando ele termina (js/lens-loader.js)
+window.addEventListener(document.getElementById('lensLoader') ? 'lens-loader:done' : 'load', () => {
   document.getElementById('heroContent')?.classList.remove('opacity-0', 'translate-y-4');
 });
 

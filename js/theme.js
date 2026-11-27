@@ -10,6 +10,17 @@ tailwind.config = {
         b1: ['17px', { lineHeight: '1.2', fontWeight: '400' }],
         b2: ['14px', { lineHeight: '1.2', fontWeight: '400' }],
       },
+      // primitivos do Figma: bg-dark-400, border-dark-400, text-light-300/50...
+      colors: {
+        'lime-vibrant': { 100: 'rgb(var(--color-lime-vibrant-100) / <alpha-value>)', 200: 'rgb(var(--color-lime-vibrant-200) / <alpha-value>)' },
+        'light': { 100: 'rgb(var(--color-light-100) / <alpha-value>)', 200: 'rgb(var(--color-light-200) / <alpha-value>)', 300: 'rgb(var(--color-light-300) / <alpha-value>)', 400: 'rgb(var(--color-light-400) / <alpha-value>)' },
+        'dark': { 100: 'rgb(var(--color-dark-100) / <alpha-value>)', 200: 'rgb(var(--color-dark-200) / <alpha-value>)', 300: 'rgb(var(--color-dark-300) / <alpha-value>)', 400: 'rgb(var(--color-dark-400) / <alpha-value>)' },
+        'jade-vibrant': { 100: 'rgb(var(--color-jade-vibrant-100) / <alpha-value>)', 200: 'rgb(var(--color-jade-vibrant-200) / <alpha-value>)' },
+        'amber-vibrant': { 100: 'rgb(var(--color-amber-vibrant-100) / <alpha-value>)', 200: 'rgb(var(--color-amber-vibrant-200) / <alpha-value>)' },
+        'scarlet-vibrant': { 100: 'rgb(var(--color-scarlet-vibrant-100) / <alpha-value>)', 200: 'rgb(var(--color-scarlet-vibrant-200) / <alpha-value>)' },
+        'cyan-vibrant': { 100: 'rgb(var(--color-cyan-vibrant-100) / <alpha-value>)', 200: 'rgb(var(--color-cyan-vibrant-200) / <alpha-value>)' },
+        'amethyst-bright': { 100: 'rgb(var(--color-amethyst-bright-100) / <alpha-value>)', 200: 'rgb(var(--color-amethyst-bright-200) / <alpha-value>)' },
+      },
       maxWidth: { '12xl': '120rem' },
       backgroundColor: {
         'surface-canvas': 'var(--surface-canvas)',

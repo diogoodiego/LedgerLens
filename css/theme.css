@@ -1,5 +1,29 @@
 /* Tokens semanticos da colecao "LedgerLens" (Figma). Modo Light = :root, modo Dark = .dark.
    Gerado a partir do export de variaveis; nao editar a mao. */
+/* Primitivos "Colors/*" do Figma (iguais nos dois modos), em canais RGB para aceitar /opacidade no Tailwind. */
+:root {
+  --color-lime-vibrant-100: 108 158 0;
+  --color-lime-vibrant-200: 195 255 66;
+  --color-light-100: 255 255 255;
+  --color-light-200: 250 251 248;
+  --color-light-300: 237 238 230;
+  --color-light-400: 218 222 206;
+  --color-dark-100: 10 10 9;
+  --color-dark-200: 22 22 20;
+  --color-dark-300: 34 34 32;
+  --color-dark-400: 45 46 44;
+  --color-jade-vibrant-100: 0 166 33;
+  --color-jade-vibrant-200: 46 255 88;
+  --color-amber-vibrant-100: 161 107 0;
+  --color-amber-vibrant-200: 255 182 36;
+  --color-scarlet-vibrant-100: 204 18 25;
+  --color-scarlet-vibrant-200: 255 36 43;
+  --color-cyan-vibrant-100: 0 127 166;
+  --color-cyan-vibrant-200: 79 214 255;
+  --color-amethyst-bright-100: 145 18 204;
+  --color-amethyst-bright-200: 199 79 255;
+}
+
 :root {
   --surface-canvas: #fafbf8;
   --surface-panel: #ffffff;
@@ -168,4 +192,10 @@ dialog, dialog * { overscroll-behavior: contain; }
 @keyframes target-flash {
   0%, 60% { outline: 2px solid var(--border-focus); outline-offset: 4px; }
   100% { outline: 2px solid transparent; outline-offset: 4px; }
+}
+
+/* Loader da lente: no fim o furo da mascara segue a borda da iris aberta (--hole, definido em js/lens-loader.js). */
+.lens-loader.lens-reveal {
+  -webkit-mask-image: radial-gradient(circle var(--hole) at 50% 50%, transparent calc(var(--hole) - 1px), #000 var(--hole));
+  mask-image: radial-gradient(circle var(--hole) at 50% 50%, transparent calc(var(--hole) - 1px), #000 var(--hole));
 }

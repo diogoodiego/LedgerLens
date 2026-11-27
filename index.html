@@ -9,8 +9,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@300..700&display=swap" rel="stylesheet" />
   <link href="./css/theme.css" rel="stylesheet" />
   <script src="./js/theme.js"></script>
+  <script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/" } }</script>
+  <script type="module" src="./js/lens-loader.js"></script>
 </head>
 <body data-custom-cursor class="text-b1 font-sans antialiased bg-surface-canvas text-primary">
+  <div id="lensLoader" class="lens-loader fixed inset-0 z-[100] bg-surface-panel" aria-hidden="true"></div>
   <section id="hero" class="hero-fx relative min-h-screen overflow-hidden">
     <img src="./assets/hero.png" alt="" class="absolute inset-0 h-full w-full object-cover object-[70%_center]" />
     <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent"></div>
