@@ -10,15 +10,22 @@
   <link href="./css/theme.css" rel="stylesheet" />
   <script src="./js/theme.js"></script>
 </head>
-<body class="min-h-screen font-sans antialiased bg-surface-canvas text-primary">
+<body class="min-h-screen text-b1 font-sans antialiased bg-surface-canvas text-primary">
 
   <header>
     <div class="flex items-center justify-between gap-6 mx-auto max-w-7xl px-6 lg:px-10 py-4">
-      <a href="./index.html" class="rounded-lg text-lg font-semibold tracking-tight text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">LedgerLens</a>
+      <a href="./index.html" class="rounded-lg text-b1 font-semibold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">LedgerLens</a>
       <div class="flex items-center gap-2">
-        <button id="themeBtn" class="rounded-lg p-2 text-icon-secondary transition hover:bg-surface-hover hover:text-icon-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus" aria-label="Switch between light and dark theme">
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg>
-        </button>
+        <div class="relative">
+          <button id="themeBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="themeMenu" class="rounded-lg p-2 text-icon-secondary transition hover:[background-image:linear-gradient(var(--surface-hover),var(--surface-hover))] hover:text-icon-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus" aria-label="Choose a theme">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17a4 4 0 0 1-8 0V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2z"/><path d="M16.7 13H19a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7"/><path d="M7 17h.01"/><path d="m11 8 2.3-2.3a2.4 2.4 0 0 1 3.404.004L18.6 7.6a2.4 2.4 0 0 1 .026 3.434L9.9 19.8"/></svg>
+          </button>
+          <div id="themeMenu" role="menu" hidden class="absolute right-0 top-full z-30 mt-2 w-44 rounded-xl border border-default bg-surface-raised p-1.5 text-b2 shadow-lg">
+            <button type="button" role="menuitemradio" data-theme="light" aria-checked="true" class="group flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left transition hover:[background-image:linear-gradient(var(--surface-hover),var(--surface-hover))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><span class="h-4 w-4 rounded-full border border-default bg-white"></span>Light<svg class="ml-auto h-4 w-4 opacity-0 group-aria-checked:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+            <button type="button" role="menuitemradio" data-theme="dark" aria-checked="false" class="group flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left transition hover:[background-image:linear-gradient(var(--surface-hover),var(--surface-hover))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><span class="h-4 w-4 rounded-full border border-default bg-zinc-900"></span>Dark<svg class="ml-auto h-4 w-4 opacity-0 group-aria-checked:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+            <button type="button" role="menuitemradio" data-theme="ledgerlens" aria-checked="false" class="group flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left transition hover:[background-image:linear-gradient(var(--surface-hover),var(--surface-hover))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><span class="h-4 w-4 rounded-full border border-default" style="background: radial-gradient(circle at 0% 0%, #6f9f00, #c3ff42)"></span>LedgerLens<svg class="ml-auto h-4 w-4 opacity-0 group-aria-checked:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+          </div>
+        </div>
         <span class="flex h-9 w-9 items-center justify-center rounded-full bg-surface-sunken text-icon-secondary ring-1 ring-[var(--border-default)]">
           <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
           <span class="sr-only">Signed in</span>
@@ -30,10 +37,9 @@
   <main class="mx-auto max-w-7xl px-6 lg:px-10 py-8 sm:py-10">
     <div class="flex flex-col items-stretch gap-5 py-2 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
         <div>
-          <h1 class="text-2xl font-medium tracking-tight sm:text-3xl">Where the spending increase came from</h1>
+          <h1 class="text-h1 font-medium sm:text-h1">Where the spending increase came from</h1>
           <p class="mt-2 text-secondary">December 2026 compared with November 2026</p>
         </div>
-        <button type="button" id="advisorOpen" class="action-primary rounded-lg px-5 py-3 text-center text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus sm:shrink-0">Ask your advisor about this</button>
     </div>
 
     <div class="mt-6 grid gap-6">
@@ -42,110 +48,206 @@
 
         <div class="grid sm:grid-cols-[59.1%_1fr]">
           <div class="pb-5 sm:pb-0 sm:pr-8">
-            <p class="text-sm text-tertiary">Operating spending</p>
-            <p class="mt-2 text-3xl font-semibold tabular-nums">$78,000</p>
-            <p class="mt-1.5 flex flex-wrap items-center gap-x-1.5 text-sm tabular-nums"><svg class="h-2.5 w-2.5 shrink-0 text-icon-secondary" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M5 1l4 7H1z"/></svg><span>+$14,000 &middot; +21.9%</span><span class="text-tertiary">this month</span></p>
-            <p class="mt-1 text-sm text-tertiary tabular-nums">vs. November: $64,000</p>
+            <p class="text-b2 text-tertiary">Operating spending</p>
+            <p class="mt-2 text-h1 font-semibold tabular-nums">$78,000</p>
+            <p class="mt-1.5 flex flex-wrap items-center gap-x-1.5 text-b2 tabular-nums"><svg class="h-2.5 w-2.5 shrink-0 text-icon-secondary" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M5 1l4 7H1z"/></svg><span>+$14,000 &middot; +21.9%</span><span class="text-tertiary">this month</span></p>
+            <p class="mt-1 text-b2 text-tertiary tabular-nums">vs. November: $64,000</p>
           </div>
           <div class="pt-5 sm:pt-0">
-            <p class="text-sm text-tertiary">Revenue</p>
-            <p class="mt-2 text-3xl font-semibold tabular-nums">$132,000</p>
-            <p class="mt-1.5 flex flex-wrap items-center gap-x-1.5 text-sm tabular-nums"><svg class="h-2.5 w-2.5 shrink-0 text-icon-secondary" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M5 1l4 7H1z"/></svg><span>+$7,000 &middot; +5.6%</span><span class="text-tertiary">this month</span></p>
-            <p class="mt-1 text-sm text-tertiary tabular-nums">vs. November: $125,000</p>
+            <p class="text-b2 text-tertiary">Revenue</p>
+            <p class="mt-2 text-h1 font-semibold tabular-nums">$132,000</p>
+            <p class="mt-1.5 flex flex-wrap items-center gap-x-1.5 text-b2 tabular-nums"><svg class="h-2.5 w-2.5 shrink-0 text-icon-secondary" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M5 1l4 7H1z"/></svg><span>+$7,000 &middot; +5.6%</span><span class="text-tertiary">this month</span></p>
+            <p class="mt-1 text-b2 text-tertiary tabular-nums">vs. November: $125,000</p>
           </div>
         </div>
 
         <div class="mt-8">
-        <div class="flex h-10 overflow-hidden rounded-md">
-          <div class="pixel-bar" style="--pixel-color: var(--text-primary); width: 59.1%">
-            <span class="absolute inset-y-0 left-3 z-10 flex items-center text-xs font-medium tabular-nums text-primary">59%</span>
+        <div class="flex h-10 overflow-hidden rounded-md border border-[var(--status-neutral)]">
+          <div class="pixel-bar" style="--pixel-color: var(--status-neutral); width: 59.1%">
+            <span class="absolute inset-y-0 right-3 z-10 flex items-center text-b1 font-bold tabular-nums text-primary">59%</span>
           </div>
-          <div class="pixel-bar flex-1" style="--pixel-color: var(--text-disabled)"></div>
+          <div class="pixel-bar flex-1 border-l border-[var(--status-neutral)]" style="--pixel-color: color-mix(in srgb, var(--text-primary) 40%, transparent)"></div>
         </div>
         </div>
       </div>
 
-      <aside class="rounded-2xl border border-default bg-surface-panel p-5 sm:p-8">
-        <p class="text-sm text-tertiary">Insights</p>
-        <ol class="mt-4 grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-4">
-          <li>
-            <span class="inline-block rounded-full bg-surface-sunken px-2.5 py-1 text-xs text-secondary">Worth reviewing</span>
-            <p class="mt-2.5 font-medium leading-snug">Spending grew faster than revenue</p>
-            <p class="mt-1.5 text-sm text-tertiary tabular-nums">Spending +$14,000 (+21.9%) &middot; Revenue +$7,000 (+5.6%)</p>
-          </li>
-          <li>
-            <span class="inline-block rounded-full bg-surface-sunken px-2.5 py-1 text-xs text-secondary">Needs information</span>
-            <p class="mt-2.5 font-medium leading-snug">A $2,400 payment has an unclear category</p>
-            <p class="mt-1.5 text-sm text-tertiary tabular-nums">Part of December&rsquo;s &ldquo;Other&rdquo; ($34,000), already included in the total</p>
-          </li>
-          <li>
-            <span class="inline-block rounded-full bg-surface-sunken px-2.5 py-1 text-xs text-secondary">Worth a look</span>
-            <p class="mt-2.5 font-medium leading-snug">&ldquo;Other&rdquo; is almost half of your spending</p>
-            <p class="mt-1.5 text-sm text-tertiary tabular-nums">$34,000 of $78,000 (44%) &middot; +$6,000, the largest increase</p>
-          </li>
-          <li>
-            <span class="inline-block rounded-full bg-surface-sunken px-2.5 py-1 text-xs text-secondary">For context</span>
-            <p class="mt-2.5 font-medium leading-snug">Software rose 50%</p>
-            <p class="mt-1.5 text-sm text-tertiary tabular-nums">+$2,000, 14% of the total increase</p>
-          </li>
+      <aside>
+        <p class="text-b2 text-tertiary">Insights</p>
+        <ol class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <li class="group relative flex"><button type="button" data-drawer-open class="flex w-full flex-col items-start text-left rounded-2xl border border-status-warning bg-surface-panel p-5 transition hover:shadow-sm dark:hover:shadow-none hover:[background-image:linear-gradient(var(--surface-hover),var(--surface-hover))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-b2 bg-[color-mix(in_srgb,var(--status-warning)_15%,transparent)] text-status-warning"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>Review first</span>
+            <p class="mt-4 text-b1 font-medium">Spending grew faster than revenue</p>
+            <p class="leading-relaxed mt-1.5 text-b1 text-tertiary tabular-nums">Spending +$14,000 (+21.9%) &middot; Revenue +$7,000 (+5.6%)</p>
+            <span id="sentNote" hidden class="mt-3 inline-flex items-center gap-1.5 rounded-full bg-surface-sunken px-2.5 py-1 text-b2 text-secondary [&[hidden]]:hidden"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Question sent to Ana</span>
+            <div class="mt-auto w-full space-y-1.5 pt-5 text-b2 text-tertiary tabular-nums" aria-hidden="true">
+              <div class="flex items-center gap-2"><span class="w-20 shrink-0">Spending</span><div class="h-2 flex-1 overflow-hidden rounded-full bg-surface-sunken"><div class="h-full rounded-full bg-[var(--status-neutral)]" style="width:100%"></div></div><span class="w-16 shrink-0 text-right">+21.9%</span></div>
+              <div class="flex items-center gap-2"><span class="w-20 shrink-0">Revenue</span><div class="h-2 flex-1 overflow-hidden rounded-full bg-surface-sunken"><div class="h-full rounded-full bg-[color-mix(in_srgb,var(--text-primary)_40%,transparent)]" style="width:25.6%"></div></div><span class="w-16 shrink-0 text-right">+5.6%</span></div>
+            </div>
+          <span class="action-primary pointer-events-none absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-lg opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+          </button>
+        </li>
+          <li class="group relative flex"><button type="button" data-drawer-open class="flex w-full flex-col items-start text-left rounded-2xl border border-default bg-surface-panel p-5 transition hover:shadow-sm dark:hover:shadow-none hover:[background-image:linear-gradient(var(--surface-hover),var(--surface-hover))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-b2 bg-[color-mix(in_srgb,var(--status-info)_15%,transparent)] text-status-info"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Missing information</span>
+            <p class="mt-4 text-b1 font-medium">A $2,400 payment has an unclear category</p>
+            <p class="leading-relaxed mt-1.5 text-b1 text-tertiary tabular-nums">Part of December&rsquo;s &ldquo;Other&rdquo; ($34,000), already included in the total</p>
+            <div class="mt-auto w-full space-y-1.5 pt-5 text-b2 text-tertiary tabular-nums" aria-hidden="true">
+              <div class="flex h-2 overflow-hidden rounded-full bg-surface-sunken"><div class="h-full bg-bar-current" style="width:92.9%"></div><div class="h-full bg-status-warning" style="width:7.1%"></div></div>
+              <div class="flex justify-between"><span>Classified $31,600</span><span>Unclear $2,400</span></div>
+            </div>
+          <span class="action-primary pointer-events-none absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-lg opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+          </button>
+        </li>
+          <li class="group relative flex"><button type="button" data-drawer-open class="flex w-full flex-col items-start text-left rounded-2xl border border-default bg-surface-panel p-5 transition hover:shadow-sm dark:hover:shadow-none hover:[background-image:linear-gradient(var(--surface-hover),var(--surface-hover))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-b2 bg-surface-sunken text-secondary"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg>For context</span>
+            <p class="mt-4 text-b1 font-medium">&ldquo;Other&rdquo; is almost half of your spending</p>
+            <p class="leading-relaxed mt-1.5 text-b1 text-tertiary tabular-nums">$34,000 of $78,000 (44%) &middot; +$6,000, the largest increase</p>
+            <div class="mt-auto w-full space-y-1.5 pt-5 text-b2 text-tertiary tabular-nums" aria-hidden="true">
+              <div class="flex h-2 overflow-hidden rounded-full bg-surface-sunken"><div class="h-full bg-bar-current" style="width:43.6%"></div></div>
+              <div class="flex justify-between"><span>Other $34,000</span><span>Rest of spending $44,000</span></div>
+            </div>
+          <span class="action-primary pointer-events-none absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-lg opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+          </button>
+        </li>
+          <li class="group relative flex"><button type="button" data-drawer-open class="flex w-full flex-col items-start text-left rounded-2xl border border-default bg-surface-panel p-5 transition hover:shadow-sm dark:hover:shadow-none hover:[background-image:linear-gradient(var(--surface-hover),var(--surface-hover))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-b2 bg-surface-sunken text-secondary"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg>For context</span>
+            <p class="mt-4 text-b1 font-medium">Software rose 50%</p>
+            <p class="leading-relaxed mt-1.5 text-b1 text-tertiary tabular-nums">+$2,000, 14% of the total increase</p>
+            <div class="mt-auto w-full space-y-1.5 pt-5 text-b2 text-tertiary tabular-nums" aria-hidden="true">
+            <div class="flex h-2 overflow-hidden rounded-full bg-surface-sunken"><div class="h-full bg-bar-current" style="width:14.3%"></div></div>
+            <div class="flex justify-between"><span>Software $2,000</span><span>Rest of increase $12,000</span></div>
+            </div>
+          <span class="action-primary pointer-events-none absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-lg opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+          </button>
+        </li>
         </ol>
       </aside>
 
+    </div>
+
+    <dialog id="insightsDrawer" aria-labelledby="drawerTitle"
+      class="m-0 ml-auto h-screen max-h-none w-[min(56rem,100vw)] max-w-none flex-col border-l border-default bg-surface-canvas p-0 text-primary backdrop:bg-black/60 open:flex">
+      <div class="flex-1 overflow-y-auto p-5 sm:p-8">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h2 id="drawerTitle" class="text-h1 font-medium">Where the spending increase came from</h2>
+            <p class="mt-2 text-secondary">December 2026 compared with November 2026</p>
+          </div>
+          <button type="button" data-drawer-close class="shrink-0 rounded-lg p-2 text-icon-secondary transition hover:[background-image:linear-gradient(var(--surface-hover),var(--surface-hover))] hover:text-icon-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus" aria-label="Close">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+
+    <div class="mt-6 grid gap-6">
+
+      <div class="rounded-2xl border border-default bg-surface-panel p-5 sm:p-8">
+        <div class="grid gap-6">
+          <div tabindex="0" data-follow class="group relative grid items-center gap-3 sm:grid-cols-[14rem_1fr] sm:gap-8">
+            <div>
+              <p class="text-b2 text-tertiary">Spending</p>
+              <p class="mt-1.5 text-h2 font-semibold tabular-nums">+$14,000 <span class="text-b1 font-normal text-tertiary">(+21.9%)</span></p>
+            </div>
+            <!-- mesma escala nas duas barras: $14.000 e o dobro de $7.000 -->
+            <div class="flex h-6 overflow-hidden rounded-md border border-[var(--status-neutral)]" aria-hidden="true"><div class="pixel-bar" style="--pixel-color: var(--status-neutral); width: 100%"></div></div>
+            <div role="tooltip" class="pointer-events-none invisible fixed left-0 top-0 z-30 w-72 rounded-xl border border-default bg-surface-raised p-4 text-b2 text-secondary opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <p class="text-secondary">Categories that increased</p>
+              <dl class="mt-2 space-y-1.5 tabular-nums">
+                <div class="flex justify-between gap-4"><dt>Other</dt><dd>+$6,000</dd></div>
+                <div class="flex justify-between gap-4"><dt>Contractors</dt><dd>+$4,500</dd></div>
+                <div class="flex justify-between gap-4"><dt>Software</dt><dd>+$2,000</dd></div>
+                <div class="flex justify-between gap-4"><dt>Shipping</dt><dd>+$600</dd></div>
+                <div class="flex justify-between gap-4"><dt>Supplies</dt><dd>+$500</dd></div>
+                <div class="flex justify-between gap-4"><dt>Hosting</dt><dd>+$400</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="grid items-center gap-3 sm:grid-cols-[14rem_1fr] sm:gap-8">
+            <div>
+              <p class="text-b2 text-tertiary">Revenue</p>
+              <p class="mt-1.5 text-h2 font-semibold tabular-nums">+$7,000 <span class="text-b1 font-normal text-tertiary">(+5.6%)</span></p>
+            </div>
+            <div class="flex h-6 overflow-hidden rounded-md border border-[color-mix(in_srgb,var(--text-primary)_40%,transparent)]" aria-hidden="true"><div class="pixel-bar" style="--pixel-color: var(--text-primary); --pixel-bg: color-mix(in srgb, var(--text-primary) 40%, transparent); width: 50%"></div><div class="pixel-bar flex-1 border-l border-[color-mix(in_srgb,var(--text-primary)_40%,transparent)]" style="--pixel-color: color-mix(in srgb, var(--text-primary) 40%, transparent)"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="rounded-2xl border border-default bg-surface-panel p-5 sm:p-8">
+          <h2 class="text-b2 font-medium">What we know</h2>
+          <p class="mt-3 leading-relaxed text-secondary">Spending rose $14,000 while revenue rose $7,000. Most of the increase is in Other (+$6,000) and Contractors (+$4,500). One $2,400 payment in Other has an unclear category.</p>
+        </div>
+        <div class="rounded-2xl border border-dashed border-default p-5 sm:p-8">
+          <h2 class="text-b2 font-medium">What we don&rsquo;t know yet</h2>
+          <p class="mt-3 leading-relaxed text-secondary">Why these categories increased. Ana hasn&rsquo;t reviewed the causes yet.</p>
+        </div>
+      </div>
+
       <div class="rounded-2xl border border-default bg-surface-panel p-5 sm:p-8">
 
-    <p class="text-sm text-tertiary">Sorted by December spending</p>
+    <p class="text-b2 text-tertiary">Sorted by December spending</p>
+<div class="mt-5 pb-5 sm:pb-6">
+        <div class="grid gap-3 md:grid-cols-[180px_1fr] md:items-center md:gap-6">
+          <div class="font-semibold">Total</div>
+          <div class="space-y-1.5">
+            <div class="flex items-baseline gap-2 text-b2">
+              <span class="w-8 text-tertiary">Dec</span><span class="w-20 text-right font-semibold tabular-nums">$78,000</span><span class="tabular-nums text-tertiary">+$14,000 · +21.9%</span>
+            </div>
+            <div class="flex items-baseline gap-2 text-b2 text-tertiary">
+              <span class="w-8">Nov</span><span class="w-20 text-right tabular-nums">$64,000</span>
+            </div>
+          </div>
+        </div>
+      </div>
 
     <div class="mt-2">
 
     <!-- Other: expansivel, com o aviso de categoria indefinida -->
-    <details class="group border-b border-subtle">
+    <details class="group">
       <summary class="flex cursor-pointer list-none items-start gap-4 py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus sm:py-6 [&::-webkit-details-marker]:hidden">
         <div class="grid flex-1 gap-4 md:grid-cols-[180px_1fr] md:items-center md:gap-6">
           <div>
-            <div class="font-medium">Other</div>
-            <p class="mt-1.5 flex items-start gap-1.5 text-sm text-tertiary">
+            <div class="flex items-center gap-1.5 font-medium">Other<svg class="h-5 w-5 shrink-0 text-icon-secondary transition group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
+            <p class="mt-1.5 flex items-start gap-1.5 text-b2 text-tertiary">
               <svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 9v4m0 3h.01M10.3 3.9 2.4 17.1A2 2 0 0 0 4.1 20h15.8a2 2 0 0 0 1.7-2.9L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
               <span>1 payment without a clear category</span>
             </p>
           </div>
       <div class="space-y-2">
         <div class="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-4">
-          <div class="flex items-baseline gap-2 text-sm sm:w-72 sm:shrink-0">
+          <div class="flex items-baseline gap-2 text-b2 sm:w-72 sm:shrink-0">
             <span class="w-8 text-tertiary">Dec</span><span class="w-20 text-right font-medium tabular-nums">$34,000</span><span class="tabular-nums text-tertiary">+$6,000 · +21.4%</span>
           </div>
           <div class="h-2 w-full overflow-hidden rounded-full bg-surface-sunken sm:flex-1"><div class="h-full rounded-full bg-bar-current" style="width:100%"></div></div>
         </div>
         <div class="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-4">
-          <div class="flex items-baseline gap-2 text-sm text-tertiary sm:w-72 sm:shrink-0">
+          <div class="flex items-baseline gap-2 text-b2 text-tertiary sm:w-72 sm:shrink-0">
             <span class="w-8">Nov</span><span class="w-20 text-right tabular-nums">$28,000</span>
           </div>
           <div class="h-2 w-full overflow-hidden rounded-full bg-surface-sunken sm:flex-1"><div class="h-full rounded-full bg-bar-previous" style="width:82.4%"></div></div>
         </div>
       </div>
         </div>
-        <svg class="mt-1 h-5 w-5 shrink-0 text-icon-secondary transition group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </summary>
       <div class="rounded-lg bg-surface-sunken p-4">
-        <dl class="max-w-xs space-y-2 text-sm">
+        <dl class="max-w-xs space-y-2 text-b2">
           <div class="flex justify-between gap-6"><dt class="text-secondary">Classified</dt><dd class="tabular-nums">$31,600</dd></div>
           <div class="flex justify-between gap-6"><dt class="text-secondary">Unclear category</dt><dd class="tabular-nums">$2,400</dd></div>
         </dl>
-        <p class="mt-3 max-w-md text-sm text-tertiary">Already included in the Other total. Your advisor can confirm the category.</p>
+        <p class="leading-relaxed mt-3 max-w-md text-b2 text-tertiary">Already included in the Other total. Your advisor can confirm the category.</p>
       </div>
     </details>
 
-    <div class="border-b border-subtle py-5 sm:py-6">
+    <div class=" py-5 sm:py-6">
       <div class="grid gap-4 md:grid-cols-[180px_1fr] md:items-center md:gap-6">
         <div class="font-medium">Contractors</div>
       <div class="space-y-2">
         <div class="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-4">
-          <div class="flex items-baseline gap-2 text-sm sm:w-72 sm:shrink-0">
+          <div class="flex items-baseline gap-2 text-b2 sm:w-72 sm:shrink-0">
             <span class="w-8 text-tertiary">Dec</span><span class="w-20 text-right font-medium tabular-nums">$22,500</span><span class="tabular-nums text-tertiary">+$4,500 · +25.0%</span>
           </div>
           <div class="h-2 w-full overflow-hidden rounded-full bg-surface-sunken sm:flex-1"><div class="h-full rounded-full bg-bar-current" style="width:66.2%"></div></div>
         </div>
         <div class="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-4">
-          <div class="flex items-baseline gap-2 text-sm text-tertiary sm:w-72 sm:shrink-0">
+          <div class="flex items-baseline gap-2 text-b2 text-tertiary sm:w-72 sm:shrink-0">
             <span class="w-8">Nov</span><span class="w-20 text-right tabular-nums">$18,000</span>
           </div>
           <div class="h-2 w-full overflow-hidden rounded-full bg-surface-sunken sm:flex-1"><div class="h-full rounded-full bg-bar-previous" style="width:52.9%"></div></div>
@@ -156,23 +258,23 @@
 
       <!-- 4 categorias menores: recolhidas no mobile, sempre abertas no desktop (js/main.js) -->
       <details id="smallChanges" class="group">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-3 border-b border-subtle py-5 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus md:hidden [&::-webkit-details-marker]:hidden">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-3 py-5 text-b2 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus md:hidden [&::-webkit-details-marker]:hidden">
           <span>Show 4 smaller categories</span>
           <svg class="h-5 w-5 shrink-0 text-icon-secondary transition group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
 
-    <div class="border-b border-subtle py-5 sm:py-6">
+    <div class=" py-5 sm:py-6">
       <div class="grid gap-4 md:grid-cols-[180px_1fr] md:items-center md:gap-6">
         <div class="font-medium">Supplies</div>
       <div class="space-y-2">
         <div class="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-4">
-          <div class="flex items-baseline gap-2 text-sm sm:w-72 sm:shrink-0">
+          <div class="flex items-baseline gap-2 text-b2 sm:w-72 sm:shrink-0">
             <span class="w-8 text-tertiary">Dec</span><span class="w-20 text-right font-medium tabular-nums">$8,000</span><span class="tabular-nums text-tertiary">+$500 · +6.7%</span>
           </div>
           <div class="h-2 w-full overflow-hidden rounded-full bg-surface-sunken sm:flex-1"><div class="h-full rounded-full bg-bar-current" style="width:23.5%"></div></div>
         </div>
         <div class="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-4">
-          <div class="flex items-baseline gap-2 text-sm text-tertiary sm:w-72 sm:shrink-0">
+          <div class="flex items-baseline gap-2 text-b2 text-tertiary sm:w-72 sm:shrink-0">
             <span class="w-8">Nov</span><span class="w-20 text-right tabular-nums">$7,500</span>
           </div>
           <div class="h-2 w-full overflow-hidden rounded-full bg-surface-sunken sm:flex-1"><div class="h-full rounded-full bg-bar-previous" style="width:22.1%"></div></div>
@@ -181,18 +283,18 @@
       </div>
     </div>
 
-    <div class="border-b border-subtle py-5 sm:py-6">
+    <div class=" py-5 sm:py-6">
       <div class="grid gap-4 md:grid-cols-[180px_1fr] md:items-center md:gap-6">
         <div class="font-medium">Software</div>
       <div class="space-y-2">
         <div class="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-4">
-          <div class="flex items-baseline gap-2 text-sm sm:w-72 sm:shrink-0">
+          <div class="flex items-baseline gap-2 text-b2 sm:w-72 sm:shrink-0">
             <span class="w-8 text-tertiary">Dec</span><span class="w-20 text-right font-medium tabular-nums">$6,000</span><span class="tabular-nums text-tertiary">+$2,000 · +50.0%</span>
           </div>
           <div class="h-2 w-full overflow-hidden rounded-full bg-surface-sunken sm:flex-1"><div class="h-full rounded-full bg-bar-current" style="width:17.6%"></div></div>
         </div>
         <div class="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-4">
-          <div class="flex items-baseline gap-2 text-sm text-tertiary sm:w-72 sm:shrink-0">
+          <div class="flex items-baseline gap-2 text-b2 text-tertiary sm:w-72 sm:shrink-0">
             <span class="w-8">Nov</span><span class="w-20 text-right tabular-nums">$4,000</span>
           </div>
           <div class="h-2 w-full overflow-hidden rounded-full bg-surface-sunken sm:flex-1"><div class="h-full rounded-full bg-bar-previous" style="width:11.8%"></div></div>
@@ -201,18 +303,18 @@
       </div>
     </div>
 
-    <div class="border-b border-subtle py-5 sm:py-6">
+    <div class=" py-5 sm:py-6">
       <div class="grid gap-4 md:grid-cols-[180px_1fr] md:items-center md:gap-6">
         <div class="font-medium">Shipping</div>
       <div class="space-y-2">
         <div class="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-4">
-          <div class="flex items-baseline gap-2 text-sm sm:w-72 sm:shrink-0">
+          <div class="flex items-baseline gap-2 text-b2 sm:w-72 sm:shrink-0">
             <span class="w-8 text-tertiary">Dec</span><span class="w-20 text-right font-medium tabular-nums">$4,300</span><span class="tabular-nums text-tertiary">+$600 · +16.2%</span>
           </div>
           <div class="h-2 w-full overflow-hidden rounded-full bg-surface-sunken sm:flex-1"><div class="h-full rounded-full bg-bar-current" style="width:12.6%"></div></div>
         </div>
         <div class="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-4">
-          <div class="flex items-baseline gap-2 text-sm text-tertiary sm:w-72 sm:shrink-0">
+          <div class="flex items-baseline gap-2 text-b2 text-tertiary sm:w-72 sm:shrink-0">
             <span class="w-8">Nov</span><span class="w-20 text-right tabular-nums">$3,700</span>
           </div>
           <div class="h-2 w-full overflow-hidden rounded-full bg-surface-sunken sm:flex-1"><div class="h-full rounded-full bg-bar-previous" style="width:10.9%"></div></div>
@@ -221,18 +323,18 @@
       </div>
     </div>
 
-    <div class="border-b border-subtle py-5 sm:py-6">
+    <div class=" py-5 sm:py-6">
       <div class="grid gap-4 md:grid-cols-[180px_1fr] md:items-center md:gap-6">
         <div class="font-medium">Hosting</div>
       <div class="space-y-2">
         <div class="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-4">
-          <div class="flex items-baseline gap-2 text-sm sm:w-72 sm:shrink-0">
+          <div class="flex items-baseline gap-2 text-b2 sm:w-72 sm:shrink-0">
             <span class="w-8 text-tertiary">Dec</span><span class="w-20 text-right font-medium tabular-nums">$3,200</span><span class="tabular-nums text-tertiary">+$400 · +14.3%</span>
           </div>
           <div class="h-2 w-full overflow-hidden rounded-full bg-surface-sunken sm:flex-1"><div class="h-full rounded-full bg-bar-current" style="width:9.4%"></div></div>
         </div>
         <div class="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-4">
-          <div class="flex items-baseline gap-2 text-sm text-tertiary sm:w-72 sm:shrink-0">
+          <div class="flex items-baseline gap-2 text-b2 text-tertiary sm:w-72 sm:shrink-0">
             <span class="w-8">Nov</span><span class="w-20 text-right tabular-nums">$2,800</span>
           </div>
           <div class="h-2 w-full overflow-hidden rounded-full bg-surface-sunken sm:flex-1"><div class="h-full rounded-full bg-bar-previous" style="width:8.2%"></div></div>
@@ -243,52 +345,79 @@
 
       </details>
 
-      <!-- Total: confere que as categorias fecham com o total do periodo -->
-      <div class="pt-5 sm:pt-6">
-        <div class="grid gap-3 md:grid-cols-[180px_1fr] md:items-center md:gap-6">
-          <div class="font-semibold">Total</div>
-          <div class="space-y-1.5">
-            <div class="flex items-baseline gap-2 text-sm">
-              <span class="w-8 text-tertiary">Dec</span><span class="w-20 text-right font-semibold tabular-nums">$78,000</span><span class="tabular-nums text-tertiary">+$14,000 · +21.9%</span>
-            </div>
-            <div class="flex items-baseline gap-2 text-sm text-tertiary">
-              <span class="w-8">Nov</span><span class="w-20 text-right tabular-nums">$64,000</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
     </div>
       </div>
 
     </div>
+      </div>
+      <div class="flex flex-col-reverse gap-3 border-t border-default p-4 sm:flex-row sm:justify-end sm:px-8">
+        <button type="button" data-drawer-close class="rounded-lg px-4 py-2.5 text-b2 text-secondary transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">Close</button>
+        <button type="button" data-advisor-open class="action-primary rounded-lg px-5 py-2.5 text-b2 font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">Ask Ana about this</button>
+      </div>
+    </dialog>
 
     <dialog id="advisorDialog" aria-labelledby="advisorTitle"
       class="w-[min(32rem,calc(100vw-2rem))] rounded-2xl border border-default bg-surface-panel p-6 text-primary backdrop:bg-black/60 sm:p-8">
-      <form method="dialog">
-        <h2 id="advisorTitle" class="text-lg font-medium">Ask your advisor</h2>
-        <p class="mt-1 text-sm text-tertiary">About December 2026 compared with November 2026</p>
+      <form method="dialog" id="advisorForm" novalidate>
+        <h2 id="advisorTitle" class="text-b1 font-medium">Ask your advisor</h2>
+        <p class="mt-1 text-b2 text-tertiary">About December 2026 compared with November 2026</p>
 
-        <label for="advisorQuestion" class="mt-6 block text-sm font-medium">Your question</label>
+        <label for="advisorQuestion" class="mt-6 block text-b2 font-medium">Your question</label>
         <div class="relative mt-2">
-          <textarea id="advisorQuestion" name="question" rows="5" autofocus aria-describedby="advisorHint"
+          <textarea id="advisorQuestion" name="question" rows="5" autofocus aria-describedby="advisorHint advisorError"
             placeholder="December spending rose $14,000 (+21.9%). Can you review the Other category and confirm the $2,400 payment without a clear category?"
-            class="w-full rounded-lg border border-default bg-surface-sunken p-3 text-sm leading-relaxed text-primary placeholder:text-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"></textarea>
+            class="w-full rounded-lg border border-default bg-surface-sunken p-3 text-b2 leading-relaxed text-primary placeholder:text-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"></textarea>
           <!-- sugestao fantasma sobre a textarea: mesma tipografia e padding, com a tecla no fim do texto -->
-          <div id="advisorGhost" aria-hidden="true" class="pointer-events-none absolute inset-0 select-none overflow-hidden p-3 text-sm leading-relaxed text-disabled">
+          <div id="advisorGhost" aria-hidden="true" class="pointer-events-none absolute inset-0 select-none overflow-hidden p-3 text-b2 leading-relaxed text-disabled">
             <span id="advisorGhostText"></span>
-            <kbd class="ml-1 hidden rounded border border-default bg-surface-raised px-1.5 py-0.5 align-baseline text-xs font-medium text-secondary sm:inline">Tab</kbd>
+            <kbd class="ml-1 hidden rounded border border-default bg-surface-raised px-1.5 py-0.5 align-baseline text-b2 font-medium text-secondary sm:inline">Tab</kbd>
           </div>
         </div>
-        <div id="advisorHint" class="mt-2 flex flex-wrap items-center gap-x-2 text-sm text-tertiary [&[hidden]]:hidden">
+        <div id="advisorHint" class="mt-2 flex flex-wrap items-center gap-x-2 text-b2 text-tertiary [&[hidden]]:hidden">
           <button type="button" id="advisorUseSuggestion" class="rounded underline underline-offset-4 transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">Use the suggested question</button>
         </div>
+        <p id="advisorError" role="alert" hidden class="mt-2 text-b2 font-medium text-status-critical">Write a question, or use the suggested one, before sending.</p>
+
+        <!-- contexto que acompanha a pergunta: so fatos observados, nenhuma causa -->
+        <div class="mt-6 rounded-lg border border-default p-4 text-b2">
+          <p class="font-medium">Sent with your question</p>
+          <dl class="mt-3 space-y-1.5 tabular-nums">
+            <div class="flex flex-wrap justify-between gap-x-4"><dt class="text-tertiary">Period</dt><dd>Dec 2026 vs. Nov 2026</dd></div>
+            <div class="flex flex-wrap justify-between gap-x-4"><dt class="text-tertiary">Spending</dt><dd>$64,000 &rarr; $78,000 (+21.9%)</dd></div>
+            <div class="flex flex-wrap justify-between gap-x-4"><dt class="text-tertiary">Revenue</dt><dd>$125,000 &rarr; $132,000 (+5.6%)</dd></div>
+            <div class="flex flex-wrap justify-between gap-x-4"><dt class="text-tertiary">Largest increases</dt><dd>Other +$6,000 &middot; Contractors +$4,500</dd></div>
+            <div class="flex flex-wrap justify-between gap-x-4"><dt class="text-tertiary">Needs a category</dt><dd>$2,400 in Other, already in the total</dd></div>
+          </dl>        </div>
 
         <div class="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-          <button value="cancel" class="rounded-lg px-4 py-2.5 text-sm text-secondary transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">Cancel</button>
-          <button value="send" class="action-primary rounded-lg px-5 py-2.5 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">Send</button>
+          <button value="cancel" formnovalidate class="rounded-lg px-4 py-2.5 text-b2 text-secondary transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">Cancel</button>
+          <button value="send" class="action-primary rounded-lg px-5 py-2.5 text-b2 font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">Send to Ana</button>
         </div>
       </form>
+
+      <!-- confirmacao simulada: nenhuma mensagem real e enviada -->
+      <div id="advisorDone" hidden>
+        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-surface-sunken text-icon-primary">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        </span>
+        <h2 id="advisorDoneTitle" tabindex="-1" class="mt-4 text-b1 font-medium focus-visible:outline-none">Your question is with Ana</h2>
+        <p class="mt-1 text-b2 text-tertiary">Sample portal: no real message was sent.</p>
+
+        <p class="mt-6 text-b2 font-medium">You asked</p>
+        <p id="advisorSentText" class="mt-2 whitespace-pre-line rounded-lg bg-surface-sunken p-3 text-b2 leading-relaxed"></p>
+        <p class="mt-2 text-b2 text-tertiary">With the December vs. November figures attached.</p>
+
+        <p class="mt-6 text-b2 font-medium">What happens next</p>
+        <ol class="leading-relaxed mt-2 list-decimal space-y-1.5 pl-5 text-b2 text-secondary">
+          <li>Ana reviews the records behind Other and the $2,400 payment.</li>
+          <li>Her reply appears here in LedgerLens, and you can go over it on your next call.</li>
+          <li>Until she replies, the reasons for the increase stay unconfirmed.</li>
+        </ol>
+
+        <div class="mt-8 flex justify-end">
+          <button type="button" id="advisorBack" class="action-primary rounded-lg px-5 py-2.5 text-b2 font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">Back to overview</button>
+        </div>
+      </div>
     </dialog>
 
   </main>

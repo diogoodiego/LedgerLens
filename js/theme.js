@@ -3,6 +3,14 @@ tailwind.config = {
   theme: {
     extend: {
       fontFamily: { sans: ['Stack Sans Text', 'sans-serif'] },
+      // estilos de texto do Figma (letter-spacing 0); paragrafos longos somam leading-relaxed
+      fontSize: {
+        h1: ['32px', { lineHeight: '1.2', fontWeight: '500' }],
+        h2: ['21px', { lineHeight: '1.2', fontWeight: '300' }],
+        b1: ['17px', { lineHeight: '1.2', fontWeight: '400' }],
+        b2: ['14px', { lineHeight: '1.2', fontWeight: '400' }],
+      },
+      maxWidth: { '12xl': '120rem' },
       backgroundColor: {
         'surface-canvas': 'var(--surface-canvas)',
         'surface-panel': 'var(--surface-panel)',
@@ -53,4 +61,3 @@ tailwind.config = {
     },
   },
 };
-if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark');

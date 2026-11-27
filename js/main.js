@@ -6,9 +6,26 @@ menuBtn?.addEventListener('click', () => {
   menuBtn.setAttribute('aria-expanded', String(!m.classList.contains('hidden')));
 });
 
-document.getElementById('themeBtn')?.addEventListener('click', () => {
-  document.documentElement.classList.toggle('dark');
-});
+// Seletor de tema: light (padrao), dark e ledgerlens (classe no <html>; light + gradiente de fundo, ver theme.css).
+const themeBtn = document.getElementById('themeBtn');
+const themeMenu = document.getElementById('themeMenu');
+if (themeBtn && themeMenu) {
+  const setMenu = (open) => {
+    themeMenu.hidden = !open;
+    themeBtn.setAttribute('aria-expanded', String(open));
+  };
+  themeBtn.addEventListener('click', () => setMenu(themeMenu.hidden));
+  themeMenu.addEventListener('click', (e) => {
+    const item = e.target.closest('[data-theme]');
+    if (!item) return;
+    document.documentElement.classList.remove('dark', 'ledgerlens');
+    if (item.dataset.theme !== 'light') document.documentElement.classList.add(item.dataset.theme);
+    themeMenu.querySelectorAll('[data-theme]').forEach((b) => b.setAttribute('aria-checked', String(b === item)));
+    setMenu(false);
+  });
+  document.addEventListener('click', (e) => { if (!themeBtn.parentElement.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setMenu(false); themeBtn.focus(); } });
+}
 
 window.addEventListener('load', () => {
   document.getElementById('heroContent')?.classList.remove('opacity-0', 'translate-y-4');
@@ -23,9 +40,9 @@ if (small) {
   wide.addEventListener('change', sync);
 }
 
-const advisorOpen = document.getElementById('advisorOpen');
-if (advisorOpen) {
-  const dialog = document.getElementById('advisorDialog');
+const advisorDialog = document.getElementById('advisorDialog');
+if (advisorDialog) {
+  const dialog = advisorDialog;
   const field = document.getElementById('advisorQuestion');
   const hint = document.getElementById('advisorHint');
   const ghost = document.getElementById('advisorGhost');
@@ -35,10 +52,50 @@ if (advisorOpen) {
     field.value = field.placeholder;
     field.focus();
     field.setSelectionRange(field.value.length, field.value.length);
+    showError(false);
     hint.hidden = true;
     ghost.hidden = true;
   };
-  advisorOpen.addEventListener('click', () => dialog.showModal());
+  const form = document.getElementById('advisorForm');
+  const done = document.getElementById('advisorDone');
+  const error = document.getElementById('advisorError');
+  const showError = (on) => {
+    error.hidden = !on;
+    field.toggleAttribute('aria-invalid', on);
+  };
+  // ao reabrir volta para o formulario, mantendo o texto ja escrito
+  const showForm = () => {
+    form.hidden = false;
+    done.hidden = true;
+    dialog.setAttribute('aria-labelledby', 'advisorTitle');
+  };
+  document.querySelectorAll('[data-advisor-open]').forEach((b) => b.addEventListener('click', () => {
+    showForm();
+    dialog.showModal();
+  }));
+  form.addEventListener('submit', (e) => {
+    if (e.submitter?.value !== 'send') return;
+    e.preventDefault();
+    if (!field.value.trim()) {
+      showError(true);
+      field.focus();
+      return;
+    }
+    showError(false);
+    document.getElementById('advisorSentText').textContent = field.value.trim();
+    form.hidden = true;
+    done.hidden = false;
+    dialog.setAttribute('aria-labelledby', 'advisorDoneTitle');
+    document.getElementById('advisorDoneTitle').focus();
+  });
+  // volta para a visao geral: fecha o pedido e o drawer, marca o insight e devolve o foco a ele
+  document.getElementById('advisorBack').addEventListener('click', () => {
+    dialog.close();
+    document.getElementById('insightsDrawer')?.close();
+    const note = document.getElementById('sentNote');
+    note.hidden = false;
+    note.closest('button').focus();
+  });
   document.getElementById('advisorUseSuggestion').addEventListener('click', useSuggestion);
   // Tab so escreve a sugestao com o campo vazio; com texto, volta a navegar normalmente
   field.addEventListener('keydown', (e) => {
@@ -49,6 +106,7 @@ if (advisorOpen) {
   });
   // a sugestao sobrescreveria o que ja foi escrito, entao some assim que ha texto
   field.addEventListener('input', () => {
+    if (field.value.trim()) showError(false);
     hint.hidden = Boolean(field.value);
     ghost.hidden = Boolean(field.value);
   });
@@ -58,18 +116,20 @@ if (advisorOpen) {
 // apenas 10 celulas sorteadas sao repintadas - a troca aparece aos poucos, nao de uma vez.
 const pixelBars = document.querySelectorAll('.pixel-bar');
 if (pixelBars.length) {
-  const PITCH = 5;
+  const PITCH = 8;
   const SQUARE = 3;
   const CHANGES_PER_TICK = 10;
   const brightness = () => {
     const r = Math.random();
     return r > 0.97 ? 1 : r > 0.85 ? 0.8 : r > 0.55 ? 0.45 : 0.12;
   };
+  // densidade cai em direcao ao meio de cada trecho: 0 no centro, 1 nas pontas
+  const cellBrightness = (bar, i) => (Math.random() < bar.density[i % bar.cols] ? brightness() : 0);
 
   const bars = [...pixelBars].map((el) => {
     const canvas = document.createElement('canvas');
     el.appendChild(canvas);
-    return { el, canvas, ctx: canvas.getContext('2d'), cells: [], cols: 0, color: '#fff' };
+    return { el, canvas, ctx: canvas.getContext('2d'), cells: [], cols: 0, density: [], color: '#fff' };
   });
 
   const paintCell = (bar, i) => {
@@ -96,7 +156,10 @@ if (pixelBars.length) {
     bar.cols = Math.ceil(box.width / PITCH);
     const rows = Math.ceil(box.height / PITCH);
     bar.color = getComputedStyle(bar.el).color;
-    bar.cells = Array.from({ length: bar.cols * rows }, brightness);
+    const half = box.width / 2;
+    bar.density = Array.from({ length: bar.cols }, (_, c) =>
+      Math.min(1, Math.abs(c * PITCH + SQUARE / 2 - half) / half));
+    bar.cells = Array.from({ length: bar.cols * rows }, (_, i) => cellBrightness(bar, i));
     paintAll(bar);
   };
 
@@ -116,10 +179,66 @@ if (pixelBars.length) {
       for (const bar of bars) {
         for (let n = 0; n < CHANGES_PER_TICK; n++) {
           const i = Math.floor(Math.random() * bar.cells.length);
-          bar.cells[i] = brightness();
+          bar.cells[i] = cellBrightness(bar, i);
           paintCell(bar, i);
         }
       }
-    }, 120);
+    }, 300);
   }
+}
+
+// Drawer de detalhes: <dialog> nativo (foco preso, Esc fecha); clicar no fundo tambem fecha.
+const drawer = document.getElementById('insightsDrawer');
+if (drawer) {
+  document.querySelectorAll('[data-drawer-open]').forEach((b) => b.addEventListener('click', () => {
+    document.getElementById('drawerTitle').textContent = b.querySelector('p').textContent;
+    drawer.showModal();
+  }));
+  document.querySelectorAll('[data-drawer-close]').forEach((b) => b.addEventListener('click', () => drawer.close()));
+  drawer.addEventListener('click', (e) => { if (e.target === drawer) drawer.close(); });
+}
+
+// Popover que acompanha o mouse (position: fixed, entao x/y sao do viewport); com teclado, ancora no pe da linha.
+document.querySelectorAll('[data-follow]').forEach((row) => {
+  const tip = row.querySelector('[role=tooltip]');
+  const place = (x, y) => {
+    tip.style.left = `${Math.min(x, innerWidth - tip.offsetWidth - 8)}px`;
+    tip.style.top = `${Math.min(y, innerHeight - tip.offsetHeight - 8)}px`;
+  };
+  row.addEventListener('mousemove', (e) => place(e.clientX + 16, e.clientY + 16));
+  row.addEventListener('focus', () => { const r = row.getBoundingClientRect(); place(r.left, r.bottom + 4); });
+});
+
+// Sem o mouse no texto o furo da mascara cobre a tela toda (nada desfocado); sobre o texto ele encolhe e segue o ponteiro.
+const hero = document.getElementById('hero');
+const heroContent = document.getElementById('heroContent');
+if (hero && heroContent) {
+  hero.addEventListener('pointermove', (e) => {
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    hero.style.setProperty('--my', `${e.clientY - r.top}px`);
+  });
+  hero.querySelectorAll('[data-hero-focus]').forEach((el) => {
+    el.addEventListener('pointerenter', () => hero.classList.add('is-focused'));
+    el.addEventListener('pointerleave', () => hero.classList.remove('is-focused'));
+  });
+}
+
+// Cursor circular so na pagina com <body data-custom-cursor> (index), so com mouse; vive no top layer para ficar acima de dialogs.
+if (document.body.hasAttribute('data-custom-cursor') && matchMedia('(hover: hover) and (pointer: fine)').matches && HTMLElement.prototype.showPopover) {
+  const cur = document.createElement('div');
+  cur.className = 'site-cursor';
+  cur.setAttribute('popover', 'manual');
+  cur.setAttribute('aria-hidden', 'true');
+  document.body.append(cur);
+  cur.showPopover();
+  document.addEventListener('pointermove', (e) => {
+    cur.style.transform = `translate(${e.clientX - 14}px, ${e.clientY - 14}px)`;
+    cur.classList.add('is-on');
+    cur.classList.toggle('on-light', !e.target.closest('#hero'));
+  });
+  document.documentElement.addEventListener('pointerleave', () => cur.classList.remove('is-on'));
+  // um dialog aberto depois do cursor ficaria por cima dele: reabrir o popover o devolve ao topo
+  new MutationObserver(() => { cur.hidePopover(); cur.showPopover(); })
+    .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
 }

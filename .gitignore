@@ -2,3 +2,6 @@
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# brag: quadros e dependencias intermediarias
+brag-output/work/
