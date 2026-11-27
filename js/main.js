@@ -216,6 +216,9 @@ if (drawer) {
   const fromHash = () => location.hash.match(/^#evidence(?:\/([\w-]+))?$/);
   // true quando a entrada #evidence foi criada aqui; so entao fechar pode voltar no historico
   let pushed = false;
+  // aberto por link (ou Avancar) nao ha card que o abriu: ao fechar, o foco vai para o card do trecho
+  let returnTo = null;
+  const cardFor = (focus) => document.querySelector(`[data-drawer-open][data-focus="${focus}"]`) ?? document.querySelector('[data-drawer-open]');
 
   // o drawer fechado e display:none; ao reabrir, a animacao recomecaria em todo alvo que ainda tivesse a classe
   drawer.addEventListener('animationend', (e) => e.target.classList.remove('is-target'));
@@ -236,6 +239,7 @@ if (drawer) {
   document.querySelectorAll('[data-drawer-open]').forEach((b) => b.addEventListener('click', () => {
     history.pushState(null, '', `#evidence${b.dataset.focus ? `/${b.dataset.focus}` : ''}`);
     pushed = true;
+    returnTo = null; // o proprio dialog devolve o foco a este card
     openDrawer(b.dataset.focus);
   }));
   document.querySelectorAll('[data-drawer-close]').forEach((b) => b.addEventListener('click', () => drawer.close()));
@@ -243,6 +247,7 @@ if (drawer) {
 
   // fechado por botao, Esc ou fundo: tira o #evidence da URL
   drawer.addEventListener('close', () => {
+    if (returnTo) { returnTo.focus(); returnTo = null; }
     if (!fromHash()) return; // ja foi o Voltar do navegador
     if (pushed) history.back();
     else history.replaceState(null, '', location.pathname + location.search);
@@ -253,6 +258,7 @@ if (drawer) {
     const m = fromHash();
     if (m) {
       pushed = true;
+      if (!drawer.open) returnTo = cardFor(m[1]);
       openDrawer(m[1]);
     } else {
       pushed = false;
@@ -262,7 +268,10 @@ if (drawer) {
   });
 
   const initial = fromHash();
-  if (initial) openDrawer(initial[1]);
+  if (initial) {
+    returnTo = cardFor(initial[1]);
+    openDrawer(initial[1]);
+  }
 }
 
 // Popover que acompanha o mouse (position: fixed, entao x/y sao do viewport); com teclado, ancora no pe da linha.
@@ -274,6 +283,8 @@ document.querySelectorAll('[data-follow]').forEach((row) => {
   };
   row.addEventListener('mousemove', (e) => place(e.clientX + 16, e.clientY + 16));
   row.addEventListener('focus', () => { const r = row.getBoundingClientRect(); place(r.left, r.bottom + 4); });
+  // no toque nao ha hover: tocar na linha a foca e abre o popover; tocar fora o fecha
+  row.addEventListener('click', (e) => { if (e.pointerType !== 'mouse' && document.activeElement !== row) row.focus(); });
 });
 
 // Graficos e numeros: quando um bloco aparece, as barras crescem de 0 ate a largura do HTML
@@ -289,6 +300,7 @@ function playData(root) {
     bar.style.transition = 'width 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s';
     bar.style.width = w;
   });
+  if (root.closest('[data-no-count]')) return; // portal: valores ja prontos, so as barras animam
   const nodes = [];
   root.querySelectorAll('.tabular-nums').forEach((el) => {
     const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
@@ -316,7 +328,7 @@ function playData(root) {
 
 // Surgimento ao rolar no resto da landing; irmaos entram em cascata. Sem JS nada recebe [data-reveal] e tudo fica visivel.
 {
-  const blocks = document.querySelectorAll('#value > .grid > div:first-child, #value > .grid > .grid > div, #how > h2, #how > video, #how li, #features > h2, #features .grid > div, #features + section > div, footer > div, main > div:first-child, main > .grid > div, main aside > p, main aside li');
+  const blocks = document.querySelectorAll('#value > .grid > div:first-child, #value > .grid > .grid > div, #who > h2, #who .grid > div, #how > h2, #how > video, #how > details, #how li, #how > .grid > div, #features > h2, #features .grid > div, #features + section > div, footer > div, main > div:first-child, main > .grid > div, main aside > p, main aside li');
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (!e.isIntersecting) return;
     io.unobserve(e.target);
@@ -358,7 +370,8 @@ if (hero && heroContent) {
     const cards = [...hero.querySelectorAll('[data-hero-focus]')]
       .filter((el) => el !== heroContent && el.getClientRects().length)
       .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
-    const steps = [[heroContent, 1100], ...cards.map((el) => [el, 650])];
+    // passos curtos, do mesmo tamanho da transicao de --mx/--my (theme.css): o foco desliza sem parar
+    const steps = [[heroContent, 450], ...cards.map((el) => [el, 320])];
     const focusOn = (el) => {
       const h = hero.getBoundingClientRect(), r = el.getBoundingClientRect();
       hero.style.setProperty('--mx', `${r.left + r.width / 2 - h.left}px`);
@@ -368,7 +381,7 @@ if (hero && heroContent) {
       playData(el);
     };
     hero.classList.add('is-touring');
-    let at = 350; // a navbar entra primeiro
+    let at = 150; // a navbar entra primeiro
     for (const [el, ms] of steps) { setTimeout(() => focusOn(el), at); at += ms; }
     setTimeout(() => {
       hero.classList.remove('is-touring');

@@ -3,20 +3,30 @@
 // Script classico (nao module): o Chrome bloqueia <script type="module"> local em file://; o import() dinamico do CDN funciona.
 (() => {
 const el = document.getElementById('lensLoader');
+let finished = false;
 const done = () => {
+  if (finished) return;
+  finished = true;
   el?.remove();
   document.documentElement.classList.remove('overflow-hidden');
   window.dispatchEvent(new Event('lens-loader:done'));
 };
 
+// three.js vem do CDN: se nao chegar em 1,5s, a pagina aparece sem a animacao
+const giveUp = setTimeout(done, 1500);
+
 if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) done();
 else run().catch((err) => { console.error(err); done(); });
 
 async function run() {
-  const THREE = await import('three');
-  const { LineSegments2 } = await import('three/addons/lines/LineSegments2.js');
-  const { LineSegmentsGeometry } = await import('three/addons/lines/LineSegmentsGeometry.js');
-  const { LineMaterial } = await import('three/addons/lines/LineMaterial.js');
+  const [THREE, { LineSegments2 }, { LineSegmentsGeometry }, { LineMaterial }] = await Promise.all([
+    import('three'),
+    import('three/addons/lines/LineSegments2.js'),
+    import('three/addons/lines/LineSegmentsGeometry.js'),
+    import('three/addons/lines/LineMaterial.js'),
+  ]);
+  if (finished) return;
+  clearTimeout(giveUp);
 
   document.documentElement.classList.add('overflow-hidden');
   const css = getComputedStyle(document.documentElement);
@@ -157,8 +167,9 @@ async function run() {
 
   // linha do tempo (s): fechada -> media -> aberta -> media -> aberta -> totalmente aberta -> revelar
   const CLOSED = 0.08, MID = 0.32, OPEN = 0.72, FULL = 1;
-  const keys = [[0, CLOSED], [0.35, CLOSED], [0.85, MID], [1.35, OPEN], [1.85, MID], [2.35, OPEN], [2.55, OPEN], [3.1, FULL]];
-  const REVEAL_AT = 3.1, END = 3.9;
+  // um so ciclo media -> aberta (o segundo ficaria tremido a esta velocidade)
+  const keys = [[0, CLOSED], [0.35, CLOSED], [0.85, MID], [1.35, OPEN], [1.55, OPEN], [2.1, FULL]];
+  const REVEAL_AT = 2.1, END = 2.9;
   const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
   const aperture = (t) => {
     for (let i = 1; i < keys.length; i++) {
@@ -173,7 +184,7 @@ async function run() {
 
   const t0 = performance.now();
   renderer.setAnimationLoop(() => {
-    const t = ((performance.now() - t0) / 1000) * 2; // linha do tempo em 2x: dura metade (~1,95s)
+    const t = ((performance.now() - t0) / 1000) * 3; // linha do tempo em 3x: END 2.9 -> ~0,97s
     const k = ease(Math.min(1, t / REVEAL_AT));
     camera.position.lerpVectors(from, to, k).multiplyScalar(fit);
     look.lerpVectors(lookFrom, lookTo, k);
