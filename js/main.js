@@ -187,15 +187,58 @@ if (pixelBars.length) {
   }
 }
 
-// Drawer de detalhes: <dialog> nativo (foco preso, Esc fecha); clicar no fundo tambem fecha.
+// Drawer de evidencias: <dialog> nativo (foco preso, Esc fecha); clicar no fundo tambem fecha.
+// Cada card leva ao seu trecho (data-focus = id do alvo). A URL guarda #evidence[/alvo],
+// entao o Voltar do navegador fecha o drawer e o link abre direto no trecho.
 const drawer = document.getElementById('insightsDrawer');
 if (drawer) {
+  const smooth = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  const fromHash = () => location.hash.match(/^#evidence(?:\/([\w-]+))?$/);
+  // true quando a entrada #evidence foi criada aqui; so entao fechar pode voltar no historico
+  let pushed = false;
+
+  const openDrawer = (focus) => {
+    if (!drawer.open) drawer.showModal();
+    const target = focus && document.getElementById(focus);
+    if (!target) return;
+    for (let d = target.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+    (target.matches('details') ? target.querySelector('summary') : target).focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'center', behavior: smooth ? 'smooth' : 'auto' });
+    target.classList.remove('is-target');
+    void target.offsetWidth; // reinicia a animacao se o mesmo alvo for aberto de novo
+    target.classList.add('is-target');
+  };
+
   document.querySelectorAll('[data-drawer-open]').forEach((b) => b.addEventListener('click', () => {
-    document.getElementById('drawerTitle').textContent = b.querySelector('p').textContent;
-    drawer.showModal();
+    history.pushState(null, '', `#evidence${b.dataset.focus ? `/${b.dataset.focus}` : ''}`);
+    pushed = true;
+    openDrawer(b.dataset.focus);
   }));
   document.querySelectorAll('[data-drawer-close]').forEach((b) => b.addEventListener('click', () => drawer.close()));
   drawer.addEventListener('click', (e) => { if (e.target === drawer) drawer.close(); });
+
+  // fechado por botao, Esc ou fundo: tira o #evidence da URL
+  drawer.addEventListener('close', () => {
+    if (!fromHash()) return; // ja foi o Voltar do navegador
+    if (pushed) history.back();
+    else history.replaceState(null, '', location.pathname + location.search);
+    pushed = false;
+  });
+
+  addEventListener('popstate', () => {
+    const m = fromHash();
+    if (m) {
+      pushed = true;
+      openDrawer(m[1]);
+    } else {
+      pushed = false;
+      advisorDialog?.close();
+      if (drawer.open) drawer.close();
+    }
+  });
+
+  const initial = fromHash();
+  if (initial) openDrawer(initial[1]);
 }
 
 // Popover que acompanha o mouse (position: fixed, entao x/y sao do viewport); com teclado, ancora no pe da linha.

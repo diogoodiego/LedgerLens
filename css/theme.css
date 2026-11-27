@@ -162,3 +162,10 @@ dialog, dialog * { overscroll-behavior: contain; }
 .site-cursor.is-on { opacity: 1; }
 /* fora do hero o fundo e light: circulo escuro */
 .site-cursor.on-light { background: rgb(10 10 9 / 0.4); }
+
+/* Alvo aberto a partir de um card de insight: contorno que some sozinho (js/main.js). */
+.is-target { animation: target-flash 2.4s ease-out; }
+@keyframes target-flash {
+  0%, 60% { outline: 2px solid var(--border-focus); outline-offset: 4px; }
+  100% { outline: 2px solid transparent; outline-offset: 4px; }
+}
