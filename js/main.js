@@ -69,10 +69,31 @@ if (advisorDialog) {
     done.hidden = true;
     dialog.setAttribute('aria-labelledby', 'advisorTitle');
   };
+  // depois do primeiro envio, reabrir mostra a confirmacao; uma nova pergunta e escolha explicita
+  let sent = false;
+  const showDone = () => {
+    form.hidden = true;
+    done.hidden = false;
+    dialog.setAttribute('aria-labelledby', 'advisorDoneTitle');
+    document.getElementById('advisorDoneTitle').focus();
+  };
   document.querySelectorAll('[data-advisor-open]').forEach((b) => b.addEventListener('click', () => {
-    showForm();
-    dialog.showModal();
+    if (sent) {
+      dialog.showModal();
+      showDone();
+    } else {
+      showForm();
+      dialog.showModal();
+    }
   }));
+  // se a nova pergunta for cancelada, "View your question" continua mostrando a ja enviada
+  document.getElementById('advisorAnother').addEventListener('click', () => {
+    field.value = '';
+    hint.hidden = false;
+    ghost.hidden = false;
+    showForm();
+    field.focus();
+  });
   form.addEventListener('submit', (e) => {
     if (e.submitter?.value !== 'send') return;
     e.preventDefault();
@@ -83,10 +104,11 @@ if (advisorDialog) {
     }
     showError(false);
     document.getElementById('advisorSentText').textContent = field.value.trim();
-    form.hidden = true;
-    done.hidden = false;
-    dialog.setAttribute('aria-labelledby', 'advisorDoneTitle');
-    document.getElementById('advisorDoneTitle').focus();
+    sent = true;
+    document.getElementById('drawerSent').hidden = false;
+    document.querySelector('[data-advisor-open]:not([data-advisor-view])').hidden = true;
+    document.querySelector('[data-advisor-view]').hidden = false;
+    showDone();
   });
   // volta para a visao geral: fecha o pedido e o drawer, marca o insight e devolve o foco a ele
   document.getElementById('advisorBack').addEventListener('click', () => {
@@ -197,14 +219,17 @@ if (drawer) {
   // true quando a entrada #evidence foi criada aqui; so entao fechar pode voltar no historico
   let pushed = false;
 
+  // o drawer fechado e display:none; ao reabrir, a animacao recomecaria em todo alvo que ainda tivesse a classe
+  drawer.addEventListener('animationend', (e) => e.target.classList.remove('is-target'));
+
   const openDrawer = (focus) => {
+    drawer.querySelectorAll('.is-target').forEach((el) => el.classList.remove('is-target'));
     if (!drawer.open) drawer.showModal();
     const target = focus && document.getElementById(focus);
     if (!target) return;
     for (let d = target.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
     (target.matches('details') ? target.querySelector('summary') : target).focus({ preventScroll: true });
     target.scrollIntoView({ block: 'center', behavior: smooth ? 'smooth' : 'auto' });
-    target.classList.remove('is-target');
     void target.offsetWidth; // reinicia a animacao se o mesmo alvo for aberto de novo
     target.classList.add('is-target');
   };
