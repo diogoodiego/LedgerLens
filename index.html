@@ -29,7 +29,7 @@
         <a href="#how" class="transition hover:text-white">How it works</a>
         <a href="#features" class="transition hover:text-white">Features</a>
       </nav>
-      <a href="./portal.html" class="hidden rounded-lg bg-white px-4 py-2 text-b2 font-medium text-zinc-900 transition hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white md:inline-block">Sample portal</a>
+      <a href="./portal.html" class="action-brand hidden rounded-lg px-4 py-2 text-b2 font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white md:inline-block">Sample portal</a>
       <button id="menuBtn" class="rounded-lg p-2 text-white md:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
         <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -43,7 +43,7 @@
         <h1 class="text-4xl font-light leading-tight text-white sm:text-5xl lg:text-6xl">Put every client&rsquo;s month in <span class="font-semibold">focus</span>.</h1>
         <p class="leading-relaxed mt-5 text-b1 text-white/80">For finance-advisory firms. Your small-business clients see what changed this month and send you a clear question before the call. You keep the advice.</p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href="./portal.html" class="rounded-lg bg-white px-6 py-3 text-b2 font-medium text-zinc-900 transition hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Explore the sample client portal</a>
+          <a href="./portal.html" class="action-brand rounded-lg px-6 py-3 text-b2 font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Explore the sample client portal</a>
           <a href="#how" class="rounded-lg bg-white/10 px-6 py-3 text-b2 font-medium text-white ring-1 ring-white/25 backdrop-blur-md transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">How it works</a>
         </div>
         <p class="mt-4 text-b2 text-white/70">Sample data, no sign-up. Nothing is sent.</p>
@@ -53,7 +53,7 @@
           <p class="mt-3 font-medium">Spending grew faster than revenue</p>
           <div class="mt-4 space-y-1.5 text-b2 text-tertiary tabular-nums">
             <div class="flex items-center gap-2"><span class="w-[4.5rem] shrink-0">Spending</span><div class="h-2 flex-1 overflow-hidden rounded-full bg-surface-sunken"><div class="h-full rounded-full bg-[var(--status-neutral)]" style="width:100%"></div></div><span class="w-16 shrink-0 text-right">+$14,000</span></div>
-            <div class="flex items-center gap-2"><span class="w-[4.5rem] shrink-0">Revenue</span><div class="h-2 flex-1 overflow-hidden rounded-full bg-surface-sunken"><div class="h-full rounded-full bg-[color-mix(in_srgb,var(--text-primary)_40%,transparent)]" style="width:50%"></div></div><span class="w-16 shrink-0 text-right">+$7,000</span></div>
+            <div class="flex items-center gap-2"><span class="w-[4.5rem] shrink-0">Revenue</span><div class="h-2 flex-1 overflow-hidden rounded-full bg-surface-sunken"><div class="h-full rounded-full bg-[var(--status-success)]" style="width:50%"></div></div><span class="w-16 shrink-0 text-right">+$7,000</span></div>
           </div>
         </div>
       </div>
@@ -65,7 +65,7 @@
         <p class="mt-1 text-b2 text-tertiary tabular-nums">Spending +$14,000 (+21.9%) &middot; Revenue +$7,000 (+5.6%)</p>
         <div class="mt-4 space-y-1.5 text-b2 text-tertiary tabular-nums">
           <div class="flex items-center gap-2"><span class="w-[4.5rem] shrink-0">Spending</span><div class="h-2 flex-1 overflow-hidden rounded-full bg-surface-sunken"><div class="h-full rounded-full bg-[var(--status-neutral)]" style="width:100%"></div></div><span class="w-16 shrink-0 text-right">+$14,000</span></div>
-          <div class="flex items-center gap-2"><span class="w-[4.5rem] shrink-0">Revenue</span><div class="h-2 flex-1 overflow-hidden rounded-full bg-surface-sunken"><div class="h-full rounded-full bg-[color-mix(in_srgb,var(--text-primary)_40%,transparent)]" style="width:50%"></div></div><span class="w-16 shrink-0 text-right">+$7,000</span></div>
+          <div class="flex items-center gap-2"><span class="w-[4.5rem] shrink-0">Revenue</span><div class="h-2 flex-1 overflow-hidden rounded-full bg-surface-sunken"><div class="h-full rounded-full bg-[var(--status-success)]" style="width:50%"></div></div><span class="w-16 shrink-0 text-right">+$7,000</span></div>
         </div>
       </div>
       <div data-hero-focus data-hero-enter class="col-start-1 row-start-3 pointer-events-auto rounded-2xl border border-default bg-surface-panel p-4 shadow-sm">
@@ -80,10 +80,10 @@
       <div data-hero-focus data-hero-enter class="col-start-1 row-start-1 pointer-events-auto rounded-2xl border border-default bg-surface-panel p-4 shadow-sm">
         <p class="text-b2 text-tertiary">Spending</p>
         <p class="mt-1.5 text-h2 font-semibold tabular-nums">+$14,000 <span class="text-b1 font-normal text-tertiary">(+21.9%)</span></p>
-        <div class="mt-4 flex h-6 overflow-hidden rounded-md border border-[var(--status-neutral)]" aria-hidden="true"><div class="pixel-bar" style="--pixel-color: var(--status-neutral); width: 100%"></div></div>
+        <div class="mt-4 flex h-6 overflow-hidden rounded-md border border" style="border-color: color-mix(in srgb, var(--status-neutral) 60%, transparent)" aria-hidden="true"><div class="pixel-bar theme-inv" style="--pixel-color: var(--status-neutral); width: 100%"></div></div>
         <p class="mt-5 text-b2 text-tertiary">Revenue</p>
         <p class="mt-1.5 text-h2 font-semibold tabular-nums">+$7,000 <span class="text-b1 font-normal text-tertiary">(+5.6%)</span></p>
-        <div class="mt-4 flex h-6 overflow-hidden rounded-md border border-[color-mix(in_srgb,var(--text-primary)_40%,transparent)]" aria-hidden="true"><div class="pixel-bar" style="--pixel-color: var(--text-primary); --pixel-bg: color-mix(in srgb, var(--text-primary) 40%, transparent); width: 50%"></div><div class="pixel-bar flex-1 border-l border-[color-mix(in_srgb,var(--text-primary)_40%,transparent)]" style="--pixel-color: color-mix(in srgb, var(--text-primary) 40%, transparent)"></div></div>
+        <div class="mt-4 flex h-6 overflow-hidden rounded-md border border" style="border-color: color-mix(in srgb, var(--status-success) 60%, transparent); width: 50%" aria-hidden="true"><div class="pixel-bar theme-inv" style="--pixel-color: var(--status-success); width: 100%"></div></div>
       </div>
     </div>
     <div class="hero-blur pointer-events-none absolute inset-0 z-20"></div>
@@ -103,7 +103,7 @@
         <p class="leading-relaxed mt-2 text-secondary">Owners see how much spending and revenue changed, and which categories moved the most. Your clients get a reason to open the product every month, and you get a recurring touchpoint with each company.</p>
         <div class="mt-6 w-full space-y-1.5 text-b2 text-tertiary tabular-nums" aria-hidden="true">
           <div class="flex items-center gap-2"><span class="w-20 shrink-0">Spending</span><div class="h-2 flex-1 overflow-hidden rounded-full bg-surface-sunken"><div class="h-full rounded-full bg-[var(--status-neutral)]" style="width:100%"></div></div><span class="w-16 shrink-0 text-right">+$14,000</span></div>
-          <div class="flex items-center gap-2"><span class="w-20 shrink-0">Revenue</span><div class="h-2 flex-1 overflow-hidden rounded-full bg-surface-sunken"><div class="h-full rounded-full bg-[color-mix(in_srgb,var(--text-primary)_40%,transparent)]" style="width:50%"></div></div><span class="w-16 shrink-0 text-right">+$7,000</span></div>
+          <div class="flex items-center gap-2"><span class="w-20 shrink-0">Revenue</span><div class="h-2 flex-1 overflow-hidden rounded-full bg-surface-sunken"><div class="h-full rounded-full bg-[var(--status-success)]" style="width:50%"></div></div><span class="w-16 shrink-0 text-right">+$7,000</span></div>
         </div>
       </div>
       <div>
@@ -260,7 +260,7 @@
   <section class="mx-auto max-w-12xl px-6 pb-20 lg:px-10 lg:pb-28">
     <div class="flex flex-col items-start gap-6 rounded-2xl border border-default bg-surface-panel p-6 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
       <h2 class="text-2xl font-light leading-tight text-primary sm:text-3xl">See what your clients <span class="font-semibold">would see</span></h2>
-      <a href="./portal.html" class="action-primary shrink-0 rounded-lg px-6 py-3 text-b2 font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2">Explore the sample client portal</a>
+      <a href="./portal.html" class="action-brand shrink-0 rounded-lg px-6 py-3 text-b2 font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2">Explore the sample client portal</a>
     </div>
   </section>
 

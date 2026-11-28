@@ -24,7 +24,7 @@
   --color-amethyst-bright-200: 199 79 255;
 }
 
-:root {
+:root, .dark .theme-inv {
   --surface-canvas: #fafbf8;
   --surface-panel: #ffffff;
   --surface-raised: #ffffff;
@@ -63,7 +63,7 @@
   --action-brand-text: #0a0a09;
 }
 
-.dark {
+.dark, :root:not(.dark) .theme-inv {
   --surface-canvas: #0a0a09;
   --surface-panel: #161614;
   --surface-raised: #222220;

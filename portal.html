@@ -55,30 +55,27 @@
 
       <div class="rounded-2xl border border-default bg-surface-panel p-5 sm:p-6">
 
-        <div class="grid sm:grid-cols-[59.1%_1fr]">
-          <div class="pb-5 sm:pb-0 sm:pr-8">
+        <div class="grid gap-8 sm:grid-cols-2">
+          <div>
             <p class="text-b2 text-tertiary">Operating spending</p>
             <p class="mt-2 text-h1 font-semibold tabular-nums">$78,000</p>
-            <p class="mt-1.5 flex flex-wrap items-center gap-x-1.5 text-b2 tabular-nums"><svg class="h-2.5 w-2.5 shrink-0 text-icon-secondary" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M5 1l4 7H1z"/></svg><span>+$14,000 &middot; +21.9%</span><span class="text-tertiary">this month</span></p>
-            <p class="mt-1 text-b2 text-tertiary tabular-nums">vs. November: $64,000</p>
+            <p class="mt-1.5 flex flex-wrap items-center gap-x-1.5 text-b2 tabular-nums"><span class="h-2.5 w-2.5 shrink-0 rounded-sm" style="background: color-mix(in srgb, var(--status-neutral) 44%, transparent)" aria-hidden="true"></span><span>+$14,000 &middot; +21.9%</span><span class="text-tertiary">this month</span></p>
+            <p class="mt-1 flex items-center gap-x-1.5 text-b2 text-tertiary tabular-nums"><span class="theme-inv h-2.5 w-2.5 shrink-0 rounded-sm" style="background: color-mix(in srgb, var(--status-neutral) 22%, transparent)" aria-hidden="true"></span>vs. November: $64,000</p>
+            <div class="mt-5 flex h-10 overflow-hidden rounded-md border" style="width: 59.1%; border-color: color-mix(in srgb, var(--status-neutral) 60%, transparent)" role="img" aria-label="Operating spending: $78,000 in December, of which +$14,000 is growth over November">
+              <div class="pixel-bar theme-inv" style="--pixel-color: var(--status-neutral); width: 82.1%"></div>
+              <div class="pixel-bar" data-solid style="--pixel-bg: color-mix(in srgb, var(--status-neutral) 44%, transparent); --pixel-color: var(--status-neutral); width: 17.9%"></div>
+            </div>
           </div>
-          <div class="pt-5 sm:pt-0">
+          <div>
             <p class="text-b2 text-tertiary">Revenue</p>
             <p class="mt-2 text-h1 font-semibold tabular-nums">$132,000</p>
-            <p class="mt-1.5 flex flex-wrap items-center gap-x-1.5 text-b2 tabular-nums"><svg class="h-2.5 w-2.5 shrink-0 text-icon-secondary" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M5 1l4 7H1z"/></svg><span>+$7,000 &middot; +5.6%</span><span class="text-tertiary">this month</span></p>
-            <p class="mt-1 text-b2 text-tertiary tabular-nums">vs. November: $125,000</p>
+            <p class="mt-1.5 flex flex-wrap items-center gap-x-1.5 text-b2 tabular-nums"><span class="h-2.5 w-2.5 shrink-0 rounded-sm" style="background: color-mix(in srgb, var(--status-success) 44%, transparent)" aria-hidden="true"></span><span>+$7,000 &middot; +5.6%</span><span class="text-tertiary">this month</span></p>
+            <p class="mt-1 flex items-center gap-x-1.5 text-b2 text-tertiary tabular-nums"><span class="theme-inv h-2.5 w-2.5 shrink-0 rounded-sm" style="background: color-mix(in srgb, var(--status-success) 22%, transparent)" aria-hidden="true"></span>vs. November: $125,000</p>
+            <div class="mt-5 flex h-10 overflow-hidden rounded-md border" style="border-color: color-mix(in srgb, var(--status-success) 60%, transparent)" role="img" aria-label="Revenue: $132,000 in December, of which +$7,000 is growth over November">
+              <div class="pixel-bar theme-inv" style="--pixel-color: var(--status-success); width: 94.7%"></div>
+              <div class="pixel-bar" data-solid style="--pixel-bg: color-mix(in srgb, var(--status-success) 44%, transparent); --pixel-color: var(--status-success); width: 5.3%"></div>
+            </div>
           </div>
-        </div>
-
-        <div class="mt-8">
-        <!-- rotulo da barra: o que os 59% medem e o mes de comparacao (64.000 / 125.000 = 51%) -->
-        <p class="mb-2 flex flex-wrap justify-between gap-x-4 text-b2 tabular-nums"><span class="text-secondary">Spending as a share of revenue</span><span class="text-tertiary">November: 51%</span></p>
-        <div class="flex h-10 overflow-hidden rounded-md border border-[var(--status-neutral)]" role="img" aria-label="Spending was 59% of revenue in December, up from 51% in November">
-          <div class="pixel-bar" style="--pixel-color: var(--status-neutral); width: 59.1%">
-            <span class="absolute inset-y-0 right-3 z-10 flex items-center text-b1 font-bold tabular-nums text-primary" aria-hidden="true">59%</span>
-          </div>
-          <div class="pixel-bar flex-1 border-l border-[var(--status-neutral)]" style="--pixel-color: color-mix(in srgb, var(--text-primary) 40%, transparent)"></div>
-        </div>
         </div>
       </div>
 
@@ -92,7 +89,7 @@
             <span id="sentNote" hidden class="mt-3 inline-flex items-center gap-1.5 rounded-full bg-surface-sunken px-2.5 py-1 text-b2 text-secondary [&[hidden]]:hidden"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Question sent to Ana</span>
             <span class="mt-auto w-full space-y-1.5 pt-5 text-b2 text-tertiary tabular-nums" aria-hidden="true">
               <span class="flex items-center gap-2"><span class="w-20 shrink-0">Spending</span><span class="h-2 flex-1 overflow-hidden rounded-full bg-surface-sunken"><span class="block h-full rounded-full bg-[var(--status-neutral)]" style="width:100%"></span></span><span class="w-16 shrink-0 text-right">+$14,000</span></span>
-              <span class="flex items-center gap-2"><span class="w-20 shrink-0">Revenue</span><span class="h-2 flex-1 overflow-hidden rounded-full bg-surface-sunken"><span class="block h-full rounded-full bg-[color-mix(in_srgb,var(--text-primary)_40%,transparent)]" style="width:50%"></span></span><span class="w-16 shrink-0 text-right">+$7,000</span></span>
+              <span class="flex items-center gap-2"><span class="w-20 shrink-0">Revenue</span><span class="h-2 flex-1 overflow-hidden rounded-full bg-surface-sunken"><span class="block h-full rounded-full bg-[var(--status-success)]" style="width:50%"></span></span><span class="w-16 shrink-0 text-right">+$7,000</span></span>
             </span>
           <span class="action-primary pointer-events-none absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-lg opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
           </button>
@@ -157,8 +154,8 @@
               <p class="text-b2 text-tertiary">Spending</p>
               <p class="mt-1.5 text-h2 font-semibold tabular-nums">+$14,000 <span class="text-b1 font-normal text-tertiary">(+21.9%)</span></p>
             </div>
-            <!-- mesma escala nas duas barras: $14.000 e o dobro de $7.000 -->
-            <div class="flex h-6 overflow-hidden rounded-md border border-[var(--status-neutral)]" aria-hidden="true"><div class="pixel-bar" style="--pixel-color: var(--status-neutral); width: 100%"></div></div>
+            <!-- tom escuro so quando ha comparacao com o mes anterior (visao geral); aqui so o aumento, no tom claro. Mesma escala: $14.000 e o dobro de $7.000 -->
+            <div class="flex h-6 overflow-hidden rounded-md border border" style="border-color: color-mix(in srgb, var(--status-neutral) 60%, transparent)" aria-hidden="true"><div class="pixel-bar theme-inv" style="--pixel-color: var(--status-neutral); width: 100%"></div></div>
             <div role="tooltip" class="pointer-events-none invisible fixed left-0 top-0 z-30 w-72 rounded-xl border border-default bg-surface-raised p-4 text-b2 text-secondary opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
               <p class="text-secondary">Categories that increased</p>
               <dl class="mt-2 space-y-1.5 tabular-nums">
@@ -176,7 +173,7 @@
               <p class="text-b2 text-tertiary">Revenue</p>
               <p class="mt-1.5 text-h2 font-semibold tabular-nums">+$7,000 <span class="text-b1 font-normal text-tertiary">(+5.6%)</span></p>
             </div>
-            <div class="flex h-6 overflow-hidden rounded-md border border-[color-mix(in_srgb,var(--text-primary)_40%,transparent)]" aria-hidden="true"><div class="pixel-bar" style="--pixel-color: var(--text-primary); --pixel-bg: color-mix(in srgb, var(--text-primary) 40%, transparent); width: 50%"></div><div class="pixel-bar flex-1 border-l border-[color-mix(in_srgb,var(--text-primary)_40%,transparent)]" style="--pixel-color: color-mix(in srgb, var(--text-primary) 40%, transparent)"></div></div>
+            <div class="flex h-6 overflow-hidden rounded-md border border" style="border-color: color-mix(in srgb, var(--status-success) 60%, transparent); width: 50%" aria-hidden="true"><div class="pixel-bar theme-inv" style="--pixel-color: var(--status-success); width: 100%"></div></div>
           </div>
         </div>
       </div>
