@@ -149,26 +149,9 @@
     <h2 class="text-3xl font-light leading-tight text-primary sm:text-4xl">How a month works <span class="font-semibold">with LedgerLens</span></h2>
 
     <!-- video gerado de brag-output/: o app de exemplo percorrido do insight ate a pergunta enviada (legendas embutidas) -->
-    <video class="mt-8 aspect-video w-full rounded-2xl border border-default bg-[#0a0a09]" src="./assets/how-it-works.mp4" poster="./assets/how-it-works.jpg"
+    <video style="width: min(100%, calc(80vh * 16 / 9)); margin-inline: auto" class="mt-8 aspect-video block rounded-2xl border border-default bg-[#0a0a09]" src="./assets/how-it-works.mp4" poster="./assets/how-it-works.jpg"
       controls playsinline preload="none"
       aria-label="From a month-end spreadsheet to the sample client portal: the December figures move into LedgerLens, then the owner opens the spending insight, checks the categories and the $2,400 unclear payment, sends a question to their advisor and returns to the overview."></video>
-    <!-- transcricao: legendas do video (brag-output/brag-plan.md) e o que acontece na tela; o video tem so musica, sem fala -->
-    <details class="group mt-4 rounded-2xl border border-default bg-surface-panel">
-      <summary class="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-6 py-4 text-b2 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus [&::-webkit-details-marker]:hidden">
-        Video transcript
-        <svg class="h-5 w-5 shrink-0 text-icon-secondary transition group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </summary>
-      <ol class="list-decimal space-y-2 px-6 pb-6 pl-11 text-b2 leading-relaxed text-secondary">
-        <li><span class="font-medium text-primary">&ldquo;Every month starts as a spreadsheet.&rdquo;</span> A spreadsheet of the December close fills in: six spending categories and revenue, November next to December.</li>
-        <li><span class="font-medium text-primary">&ldquo;LedgerLens turns it into a clear month.&rdquo;</span> The December figures lift out of the spreadsheet and move into a new frame, where the client portal appears.</li>
-        <li><span class="font-medium text-primary">&ldquo;Start with what to review first.&rdquo;</span> The overview of December 2026 shows four insights. The one marked Review first is &ldquo;Spending grew faster than revenue&rdquo;.</li>
-        <li><span class="font-medium text-primary">&ldquo;See what changed, and compared with when.&rdquo;</span> The owner opens it: spending +$14,000 (+21.9%) and revenue +$7,000 (+5.6%), December 2026 compared with November 2026.</li>
-        <li><span class="font-medium text-primary">&ldquo;Find the categories behind it, and what&rsquo;s still unclear.&rdquo;</span> The Other category expands: $31,600 classified and a $2,400 payment with an unclear category, already included in the total.</li>
-        <li><span class="font-medium text-primary">&ldquo;Ask your advisor, with the numbers attached.&rdquo;</span> The owner uses the suggested question. The period and the figures go with it.</li>
-        <li><span class="font-medium text-primary">&ldquo;Your advisor confirms the causes.&rdquo;</span> A confirmation explains what happens next. No real message is sent in the sample.</li>
-        <li><span class="font-medium text-primary">&ldquo;Every client&rsquo;s month, in focus.&rdquo;</span> Back on the overview, the insight shows the question was sent.</li>
-      </ol>
-    </details>
 
     <ol class="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
       <li class="flex flex-col rounded-2xl border border-default bg-surface-panel p-6">
@@ -206,7 +189,7 @@
         <p class="mt-4 leading-relaxed text-secondary">Each question arrives with the comparison period and the figures the owner was looking at. Observed changes only: nothing in it claims a cause.</p>
       </div>
       <div class="rounded-2xl border border-default bg-surface-panel p-6 sm:p-8" aria-label="Example of a question received by the advisory firm" role="figure">
-        <p class="text-b2 text-tertiary">Question from your client &middot; Sample</p>
+        <p class="text-b2 text-tertiary">Question from your client</p>
         <p class="mt-3 leading-relaxed">&ldquo;December spending rose $14,000 (+21.9%). Can you review the Other category and confirm the $2,400 payment without a clear category?&rdquo;</p>
         <dl class="mt-6 space-y-1.5 border-t border-default pt-5 text-b2 tabular-nums">
           <div class="flex flex-wrap justify-between gap-x-4"><dt class="text-tertiary">Period</dt><dd>Dec 2026 vs. Nov 2026</dd></div>
