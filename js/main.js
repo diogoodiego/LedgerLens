@@ -144,7 +144,7 @@ if (pixelBars.length) {
     return r > 0.97 ? 1 : r > 0.85 ? 0.8 : r > 0.55 ? 0.45 : 0.12;
   };
   // densidade cai em direcao ao meio de cada trecho: 0 no centro, 1 nas pontas
-  const cellBrightness = (bar, i) => (Math.random() < bar.density[i % bar.cols] ? brightness() : 0);
+  const cellBrightness = (bar, i) => (Math.random() < bar.density[i % bar.cols] ? (bar.el.hasAttribute("data-solid") ? 1 : brightness()) : 0);
 
   const bars = [...pixelBars].map((el) => {
     const canvas = document.createElement('canvas');
@@ -391,4 +391,14 @@ if (hero && heroContent) {
     }, at);
   };
   addEventListener(document.getElementById('lensLoader') ? 'lens-loader:done' : 'load', tour, { once: true });
+}
+
+// Video: comeca ao passar o mouse (so na primeira vez, para nao brigar com quem pausou).
+// O navegador bloqueia som sem clique previo; nesse caso toca mudo e o controle liga o som.
+const walkVideo = document.querySelector('video');
+if (walkVideo) {
+  walkVideo.addEventListener('mouseenter', () => {
+    if (!walkVideo.paused || walkVideo.currentTime > 0) return;
+    walkVideo.play().catch(() => { walkVideo.muted = true; walkVideo.play().catch(() => {}); });
+  }, { once: true });
 }

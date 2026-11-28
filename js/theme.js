@@ -7,7 +7,7 @@ tailwind.config = {
       fontSize: {
         h1: ['32px', { lineHeight: '1.2', fontWeight: '500' }],
         h2: ['21px', { lineHeight: '1.2', fontWeight: '300' }],
-        b1: ['17px', { lineHeight: '1.2', fontWeight: '400' }],
+        b1: ['16px', { lineHeight: '1.2', fontWeight: '400' }],
         b2: ['14px', { lineHeight: '1.2', fontWeight: '400' }],
       },
       // primitivos do Figma: bg-dark-400, border-dark-400, text-light-300/50...

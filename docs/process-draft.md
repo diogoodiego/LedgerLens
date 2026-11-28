@@ -112,19 +112,23 @@ The labels describe an order of reading, not a level of danger, and red is not u
 - On the homepage, the main actions use the lime brand button. It belongs to the marketing page and sits well against the warm green of the hero photo.
 - In the app, the primary action is an inverted neutral: near-black in light mode. The status token for success is green, and a lime action button next to it would blur "this is an action" with "this is fine". Lime also cannot carry text on white (about 1.2:1 contrast); it only works as a background with dark text (about 17:1) or on dark surfaces.
 
-**Typography.** Stack Sans Text throughout the app, in four styles defined in Figma: H1 32 Medium, H2 21 Light, B1 17 Regular, B2 14 Regular. Three reasons:
+**Typography.** Stack Sans Text throughout the app, in four styles defined in Figma: H1 32 Medium, H2 21 Light, B1 16 Regular, B2 14 Regular. Three reasons:
 
 - It has true tabular figures. With tabular numerals on, "111111" and "000000" render at the same width (checked in the browser), so values line up in the category table.
 - It is neutral enough not to compete with the data.
 - The "1" is clearly different from a lowercase "l". The lowercase "l" and capital "I" are nearly identical, as in most grotesques, but that pair barely appears in this content.
 
-**Known typography risks:** H2 in Light weight is thin at 21 px on a light background, and most secondary text is 14 px, which is small on a phone. **[Explain why only Stack Sans Text and not the Headline or Notch cuts.]**
+I wanted a typeface that was sober, simple and legible, and I avoided the usual defaults such as Inter so the product would not look like every other dashboard. Given the deadline, I did not compare alternatives or test the Headline and Notch cuts of Stack Sans, and I spent my type decisions on the app rather than the homepage.
 
-**Homepage.** The name LedgerLens suggested focus, so the hero uses a lens motif. A short lens opening (under one second), then the focus moves over the headline and the three product cards, which blur everything outside it. Then the page explains who it is for, how a month works (a video that starts from the month-end spreadsheet and turns into the portal), what reaches the firm, and what LedgerLens does not do. The motion is skipped for people who prefer reduced motion, and the lens gives up after 1.5 s if three.js has not loaded.
+I started from a modular scale (base 18, ratio 1.309) but left it for the app: its steps jump too far for a dense screen. The app uses four sizes instead: 32, 21, 16 and 14 px. Stack Sans runs large and heavy compared with most sans-serifs, so the 21 px headings use the Light weight to sit at a similar visual weight. The font is from Google Fonts. It has no italic, which I did not plan to use. The tabular figures were a happy discovery after choosing it, not the reason I chose it.
+
+**Known typography risks:** Light at 21 px is thin on a light background, and most secondary text is 14 px, which is small on a phone.
+
+**Homepage.** Competitors' sites are plain and look alike, so I treated motion as the way to stand out: a firm comparing vendors should remember this one even without knowing what "motion design" is. The hero image is AI-generated (Higgsfield), not a real person. It stands for the buyer looking toward what they need; I tried a few other images, but this composition fit the idea of focus best. The name LedgerLens suggested focus, so the hero uses a lens motif. A short lens opening (under one second), then the focus moves over the headline and the three product cards, which blur everything outside it. Then the page explains who it is for, how a month works (a video that starts from the month-end spreadsheet and turns into the portal), what reaches the firm, and what LedgerLens does not do. The motion is skipped for people who prefer reduced motion, and the lens gives up after 1.5 s if three.js has not loaded.
 
 ## 5. Checks
 
-All checks are my own review. **I did not test with other people.** Where I measured something, the number is below.
+All checks are my own review; I did not test with other people. Where I measured something, the number is below.
 
 **The brief's scenario, step by step**
 
@@ -142,7 +146,7 @@ All checks are my own review. **I did not test with other people.** Where I meas
 
 - **Keyboard and focus:** every card, the drawer and the dialog work from the keyboard. Esc closes the drawer and returns focus to the card that opened it, including when the drawer was opened from a direct link. The homepage has a "Skip to content" link, and the mobile menu closes with Esc.
 - **Contrast:** the lightest body text (tertiary) is 5.9:1 on white, and the suggested-question text is 5.4:1. Priority badges use the status token for text with a 5% tint behind it: 4.3:1 in light mode, just under AA for 14 px text. This is a known gap to fix at the token level.
-- **Color vision:** I avoided relying on red against green anywhere in the insights, the pair most color-blind people confuse. Priority uses amber and blue, and the charts use purple against gray. Token contrast was checked in Ceni while building the palette (section 2).
+- **Color vision:** I avoided relying on red against green anywhere in the insights, the pair most color-blind people confuse. Priority uses amber and blue, and the charts use purple against gray. I checked the palette with a color-blindness module I am adding to Ceni, and every semantic token was tested for contrast against the theme's background colors (section 2).
 - **Meaning without color:** priority always has a text label and an icon. Bars are decorative and every value is also written as text. The 59% bar has a text alternative.
 - **Motion:** reduced motion turns off the lens, the focus tour, growing bars and counters. The evidence drawer never animates its numbers, because it is where the owner reads and checks them.
 - **Screen readers:** values in the portal appear complete instead of counting up, so a screen reader never reads a half-counted figure.
@@ -158,7 +162,7 @@ All checks are my own review. **I did not test with other people.** Where I meas
 - No entrance animation in the evidence drawer. It delayed reading.
 - The opening lens shortened from about 4 s to under 1 s, and the focus tour from 3.2 s to 1.6 s.
 
-**How I directed and checked the AI.** I used Claude Code to write and refactor the HTML, run reviews against the brief, and test the prototype in a scripted browser (keyboard paths, focus return, mobile width, contrast ratios). I also used it to write the prompt for a generated technical drawing of a camera, which became the 3D lens; the hero background was generated in Higgsfield. **[Confirm.]** I reviewed every change in the browser and overruled it when it was wrong:
+**How I directed and checked the AI.** I used Claude Code to write and refactor the HTML, run reviews against the brief, and test the prototype in a scripted browser (keyboard paths, focus return, mobile width, contrast ratios). I also used it to write the prompt for a technical drawing of a camera, generated with GPT, which became the 3D lens; the hero image came from Higgsfield. The very first homepage was a one-line prompt to get the code started, which is why it was aimed at the wrong audience. I checked each output by eye, in the browser inspector and in the code, including whether the semantic tokens were actually used. I rejected work that fell short, for example several animations that were too slow. Other times I overruled it:
 
 - It darkened the badge text to pass contrast. I rejected that and set the rule: status token for text, the same token at 5% for the background.
 - It proposed removing the 59% bar. I accepted at first, then reverted it and asked for a label instead.
@@ -173,7 +177,8 @@ All checks are my own review. **I did not test with other people.** Where I meas
 - Sending is simulated. Reloading the page resets the "question sent" state.
 - Only the light theme ships, although the tokens exist for dark.
 - Priority badges sit at 4.3:1 contrast in light mode (section 5).
-- The spending-to-revenue bar edges toward a profitability reading, which the brief does not ask for. I kept it with a label; a real firm might prefer to drop it.
+- The spending-to-revenue bar edges toward a profitability reading, which the brief does not ask for. **[to review: keep with its label, or remove]**
+- Time: about 7.5 hours over three days.
 - The Figma file has the tokens and the main components, but not every screen. The HTML prototype is the source of truth.
 - No research with owners or advisors. The order of the insights is my own judgment.
 - The context attached to the question is fixed. Next, the owner would pick which insights and figures to attach.
