@@ -371,7 +371,7 @@ if (hero && heroContent) {
       .filter((el) => el !== heroContent && el.getClientRects().length)
       .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
     // passos curtos, do mesmo tamanho da transicao de --mx/--my (theme.css): o foco desliza sem parar
-    const steps = [[heroContent, 450], ...cards.map((el) => [el, 320])];
+    const steps = [[heroContent, 760], ...cards.map((el) => [el, 541])];
     const focusOn = (el) => {
       const h = hero.getBoundingClientRect(), r = el.getBoundingClientRect();
       hero.style.setProperty('--mx', `${r.left + r.width / 2 - h.left}px`);
@@ -381,7 +381,7 @@ if (hero && heroContent) {
       playData(el);
     };
     hero.classList.add('is-touring');
-    let at = 150; // a navbar entra primeiro
+    let at = 254; // a navbar entra primeiro
     for (const [el, ms] of steps) { setTimeout(() => focusOn(el), at); at += ms; }
     setTimeout(() => {
       hero.classList.remove('is-touring');
