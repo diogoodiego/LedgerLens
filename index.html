@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LedgerLens</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <!-- a foto do hero e o maior elemento da primeira tela: baixa antes de tudo -->
+  <link rel="preload" as="image" href="./assets/background-hero.webp" type="image/webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@300..700&display=swap" rel="stylesheet" />
   <link href="./css/theme.css" rel="stylesheet" />
   <!-- utilitarios compilados (npm run build:css); vem depois de theme.css, na mesma ordem do antigo CDN -->
@@ -19,7 +23,7 @@
   <div id="lensLoader" class="lens-loader fixed inset-0 z-[100] bg-surface-panel" aria-hidden="true"></div>
   <main>
   <section id="hero" class="hero-fx relative min-h-screen overflow-hidden">
-    <img src="./assets/hero.png" alt="" class="absolute inset-0 h-full w-full object-cover object-[70%_center]" />
+    <img src="./assets/background-hero.webp" alt="" width="1344" height="752" fetchpriority="high" decoding="async" class="absolute inset-0 h-full w-full object-cover object-[70%_center]" />
     <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent"></div>
 
     <header data-hero-enter class="relative z-10 mx-auto flex max-w-12xl items-center justify-between px-6 py-6 lg:px-10">
